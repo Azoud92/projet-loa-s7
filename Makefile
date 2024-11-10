@@ -1,18 +1,40 @@
-CPP=g++ --std=c++11 -Wall
+CC = g++ -Wall -std=c++11
+CCO = $(CC) -c $< -o $@
+OBJECTS = $(BUILD_DIR)/Position.o $(BUILD_DIR)/Piece.o $(BUILD_DIR)/PieceConcrete.o $(BUILD_DIR)/PieceOperateur.o $(BUILD_DIR)/OperateurDeplacement.o $(BUILD_DIR)/Plateau.o $(BUILD_DIR)/Main.o # Liste des objets intermédiaires
+EXEC = game
+BUILD_DIR = _build
 
-all :  
-	@echo "Vous pouvez lancer"
-	@echo " make ebaucheModel"
-	@echo " make ebaucheVue (mais il faut avoir préalablement installé SFML)"
-	@echo " make clean"
+SRC_DIR = src
+MODEL_DIR = $(SRC_DIR)/model
+HPP_DIR = hpp
+CPP_DIR = cpp
 
-ebaucheModel : ebaucheModel.cpp
-	$(CPP) ebaucheModel.cpp
+all : $(BUILD_DIR) $(OBJECTS)
+	$(CC) -o $(EXEC) $(OBJECTS)
 
-ebaucheVue : ebaucheVue.cpp
-	$(CPP) -c ebaucheVue.cpp
-	g++ -o ebaucheVue ebaucheVue.o -lsfml-system -lsfml-graphics -lsfml-window
-	./ebaucheVue
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
+$(BUILD_DIR)/Position.o : $(MODEL_DIR)/$(CPP_DIR)/Position.cpp $(MODEL_DIR)/$(HPP_DIR)/Position.hpp
+	$(CCO)
+
+$(BUILD_DIR)/Piece.o : $(MODEL_DIR)/$(CPP_DIR)/Piece.cpp $(MODEL_DIR)/$(HPP_DIR)/Piece.hpp
+	$(CCO)
+
+$(BUILD_DIR)/PieceConcrete.o : $(MODEL_DIR)/$(CPP_DIR)/PieceConcrete.cpp $(MODEL_DIR)/$(HPP_DIR)/PieceConcrete.hpp
+	$(CCO)
+
+$(BUILD_DIR)/PieceOperateur.o : $(MODEL_DIR)/$(CPP_DIR)/PieceOperateur.cpp $(MODEL_DIR)/$(HPP_DIR)/PieceOperateur.hpp
+	$(CCO)
+
+$(BUILD_DIR)/OperateurDeplacement.o : $(MODEL_DIR)/$(CPP_DIR)/OperateurDeplacement.cpp $(MODEL_DIR)/$(HPP_DIR)/OperateurDeplacement.hpp
+	$(CCO)
+
+$(BUILD_DIR)/Plateau.o : $(MODEL_DIR)/$(CPP_DIR)/Plateau.cpp $(MODEL_DIR)/$(HPP_DIR)/Plateau.hpp
+	$(CCO)
+
+$(BUILD_DIR)/Main.o : Main.cpp
+	$(CCO)
 
 clean :
-	rm *.o ebaucheVue a.out
+	rm -rf *.o $(BUILD_DIR) $(EXEC)
