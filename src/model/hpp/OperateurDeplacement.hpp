@@ -3,16 +3,52 @@
 
 #include "PieceOperateur.hpp"
 
+/**
+ * @enum OrientationDeplacement
+ * @brief Enumération des orientations de déplacement possibles pour une pièce
+ */
 enum OrientationDeplacement { NORD, SUD, EST, OUEST };
+
+/**
+ * @class OperateurDeplacement
+ * @brief Opérateur de déplacement pour une pièce de jeu
+ */
 class OperateurDeplacement : public PieceOperateur {
+    private:
+        OrientationDeplacement sens; ///< L'orientation du déplacement
+        
     public:
-        OrientationDeplacement sens;
+        /**
+         * @brief Constructeur de la classe OperateurDeplacement
+         * @param source La pièce source sur laquelle l'opérateur est appliqué
+         * @param position La position d'origine sur laquelle l'opérateur est appliqué
+         * @param sens L'orientation du déplacement
+         * @return Une instance de la classe OperateurDeplacement
+         */
         OperateurDeplacement(Piece &source, const Position &position, OrientationDeplacement sens);
+        
+        /**
+         * @brief Accepte un opérateur de transformation.
+         * Permet à un opérateur de transformation (p. ex.
+         * un déplacement ou une rotation) d’interagir avec la pièce pour lui appliquer
+         * des transformations.
+         * 
+         * @param v L'opérateur de transformation à accepter
+         */
         virtual void accept(const PieceOperateur &v);
+
+        /**
+         * @brief Visite une pièce concrète pour appliquer la transformation de déplacement.
+         * 
+         * @param x La pièce à visiter et à transformer
+         */
         virtual void visit(OperateurDeplacement &x) const;
         // virtual void visit(OperateurRotation &x) const;
         // virtual void visit(OperateurSymetrie &x) const;
 
+        /**
+         * @brief Transforme une position en appliquant le déplacement dans le sens courant (selon l'enum).
+         */
         virtual void mapPosition(Position &p) const;
 };
 

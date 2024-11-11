@@ -1,0 +1,57 @@
+#ifndef OPERATEUR_ROTATION_HPP
+#define OPERATEUR_ROTATION_HPP
+
+#include "PieceOperateur.hpp"
+
+/**
+ * @enum OrientationRotation
+ * @brief Enumération des orientations de rotation possibles pour une pièce
+ */
+enum OrientationRotation { HORAIRE, ANTI_HORAIRE };
+
+/**
+ * @class OperateurRotation
+ * @brief Opérateur de rotation pour une pièce de jeu
+ */
+class OperateurRotation : public PieceOperateur {
+    private:
+        OrientationRotation sens; ///< L'orientation de la rotation
+    
+    public:
+        /**
+         * @brief Constructeur de la classe OperateurRotation
+         * @param source La pièce source sur laquelle l'opérateur est appliqué
+         * @param position La position d'origine sur laquelle l'opérateur est appliqué
+         * @param sens L'orientation de la rotation
+         * @return Une instance de la classe OperateurRotation
+         */
+        OperateurRotation(Piece &source, const Position &position, OrientationRotation sens);
+
+        /**
+         * @brief Accepte un opérateur de transformation.
+         * Permet à un opérateur de transformation (p. ex.
+         * un déplacement ou une rotation) d’interagir avec la pièce pour lui appliquer
+         * des transformations.
+         * 
+         * @param v L'opérateur de transformation à accepter
+         */
+        virtual void accept(const PieceOperateur &v);
+
+        /**
+         * @brief Visite une pièce concrète pour appliquer la transformation de rotation.
+         * 
+         * @param x La pièce à visiter et à transformer
+         */
+        virtual void visit(OperateurRotation &x) const;
+        // virtual void visit(OperateurDeplacement &x) const;
+        // virtual void visit(OperateurSymetrie &x) const;
+
+        /**
+         * @brief Transforme une position en appliquant la rotation dans le sens courant (selon l'enum).
+         * 
+         * @param p Position à transformer
+         */
+        virtual void mapPosition(Position &p) const;
+};
+
+#endif // OPERATEUR_ROTATION_HPP

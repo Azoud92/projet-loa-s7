@@ -9,8 +9,8 @@
  */
 class Position final {
     private:
-        int x; // Coordonnée x
-        int y; // Coordonnée y
+        int x; ///< Coordonnée x
+        int y; ///< Coordonnée y
     public:
         /**
          * @brief Constructeur de Position

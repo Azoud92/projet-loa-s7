@@ -4,18 +4,79 @@
 #include "PieceConcrete.hpp"
 
 class OperateurDeplacement;
+
+/**
+ * @class PieceOperateur
+ * @brief Classe abstraite représentant un opérateur de transformation
+ * pour les différentes actions possibles sur une pièce de jeu.
+ */
 class PieceOperateur : public Piece {
+    protected:
+        Piece &source; ///< La pièce source sur laquelle l'opérateur est appliqué
+        Position position; ///< La position d'origine sur laquelle l'opérateur est appliqué
+
     public:
-        Piece &source;
-        Position position;
+        /**
+         * @brief Constructeur de la classe PieceOperateur
+         * @param source La pièce source sur laquelle l'opérateur est appliqué
+         * @param position La position d'origine sur laquelle l'opérateur est appliqué
+         * @return Une instance de la classe PieceOperateur
+         */
         PieceOperateur(Piece &source, const Position &position);
+
+        /**
+         * @brief Renvoie les positions de la pièce
+         * @return Le vecteur de positions composant la pièce (référence constante)
+         */
         const std::vector<Position>& getPositions() const;
+
+        /**
+         * @brief Déclenche une action sur la pièce en fonction de la position relative spécifiée.
+         * Cette méthode vérifie si la position fournie correspond à la position de référence
+         * de l'opérateur. Si c'est le cas, elle déclenche une action sur la pièce d'origine.
+         * 
+         * @param relativePos Position relative à la position d'origine pour savoir si l'action doit être déclenchée
+         * @param origin Pièce à l'origine de l'action
+         */
         void trigger(const Position &relativePos, Piece &origin);
-        virtual void mapPosition(Position &) const = 0;
+
+        /**
+         * @brief Transforme une position en appliquant le déplacement défini par l'opérateur.
+         * 
+         * @param position Position à transformer
+         */
+        virtual void mapPosition(Position &position) const = 0;
+
+        /**
+         * @brief Visite une pièce concrète pour appliquer une transformation.
+         * 
+         * Permet à l'opérateur d'appliquer une transformation sur une instance de PieceConcrete.
+         * Utilise mapPosition pour ajuster chaque position de PieceConcrete.
+         * 
+         * @param p La pièce à visiter et à transformer
+         */
         virtual void visit(PieceConcrete &p) const;
-        virtual void visit(OperateurDeplacement &) const = 0;
-        // virtual void visit(OperateurRotation &) const = 0;
-        // virtual void visit(OperateurSymetrie &) const = 0;
+
+        /**
+         * @brief Visite un opérateur de déplacement pour appliquer une transformation.
+         * 
+         * Permet à l'opérateur de déplacement de visiter un autre opérateur de déplacement
+         * pour appliquer une transformation sur les positions de l'opérateur visité.
+         * 
+         * @param v L'opérateur de déplacement à visiter et à transformer
+         */
+        virtual void visit(OperateurDeplacement &v) const = 0;
+        // virtual void visit(OperateurRotation &v) const = 0;
+        // virtual void visit(OperateurSymetrie &v) const = 0;
+
+        /**
+         * @brief Accepte un opérateur de pièce pour une interaction.
+         * 
+         * Permet à un autre opérateur de pièce de visiter cet opérateur et d'appliquer
+         * des transformations ou des interactions selon le type de l'opérateur.
+         * 
+         * @param v Référence à l'opérateur de pièce à accepter.
+         */
         virtual void accept(const PieceOperateur &v) = 0;
 };
 
