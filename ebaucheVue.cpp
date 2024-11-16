@@ -48,15 +48,15 @@ int main() {
     		int trig_x=-1, trig_y=-1;
                 Vector2i mousePos = Mouse::getPosition(window);
                 Vector2f mouseWorldPos = window.mapPixelToCoords(mousePos);
-                string message = "Mouse Position: (" + to_string(int(mouseWorldPos.x)) + ", " +
-                                        to_string(int(mouseWorldPos.y)) + ")";
+                /*string message = "Mouse Position: (" + to_string(int(mouseWorldPos.x)) + ", " +
+                                        to_string(int(mouseWorldPos.y)) + ")";*/ 
 		if (centralPane.getGlobalBounds().contains(mouseWorldPos)) {
 			Vector2f topLeft = centralPane.getPosition();
         		trig_x=(mouseWorldPos.x - topLeft.x)/ TILE_SIZE;
         		trig_y=(mouseWorldPos.y - topLeft.y)/ TILE_SIZE;
-			message += " case :" + to_string(trig_x) + " ; " + to_string(trig_y);
+			//message += " case :" + to_string(trig_x) + " ; " + to_string(trig_y);
         	}
-                window.setTitle(message);
+                //window.setTitle(message);
         	
         	Event event;
          	while (window.pollEvent(event)) {

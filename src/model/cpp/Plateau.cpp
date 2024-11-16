@@ -1,19 +1,21 @@
 #include "../hpp/Plateau.hpp"
+#include "../hpp/PieceOperateur.hpp"
 
 Plateau::Plateau(const std::set<Position>& validPositions,
-                 const std::map<Position, Piece*>& piecesPositions,
                  const std::map<Piece*, std::set<Position>>& zonesArrivees,
+                 const std::vector<Piece*>& pieces,
                  int nbMouvementsMax)
     : validPositions{validPositions},
-    piecesPositions{piecesPositions},
     zonesArrivees{zonesArrivees},
+    pieces{pieces},
     nbMouvements{0},
     nbMouvementsMax{nbMouvementsMax} {
         // On vérifie que les positions des pièces et zones d'arrivée sont valides
-        for (const auto& pair : piecesPositions) {
-            const auto& position = pair.first;
-            if (!isPositionValid(position)) {
-                throw std::invalid_argument("Position de pièce non valide");
+        for (const auto& piece : pieces) {
+            for (const auto& position : piece->getPositions()) {
+                if (!isPositionValid(position)) {
+                    throw std::invalid_argument("Position de pièce non valide");
+                }
             }
         }
         for (const auto& pair : zonesArrivees) {
@@ -31,7 +33,14 @@ bool Plateau::isPositionValid(const Position &position) const {
 }
 
 bool Plateau::isPositionEmpty(const Position &position) const {
-    return piecesPositions.find(position) == piecesPositions.end();
+    for (const auto& piece : pieces) {
+        for (const auto& piecePosition : piece->getPositions()) {
+            if (piecePosition == position) {
+                return false;
+            }
+        }
+    }
+    return true;
 }
 
 bool Plateau::isLevelCompleted() const {
@@ -39,8 +48,14 @@ bool Plateau::isLevelCompleted() const {
         const auto& piece = pair.first;
         const auto& positions = pair.second;
         for (const auto& position : positions) {
-            auto it = piecesPositions.find(position);
-            if (it == piecesPositions.end() || it->second != piece) {
+            bool found = false;
+            for (const auto& piecePosition : piece->getPositions()) {
+                if (piecePosition == position) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
                 return false;
             }
         }
@@ -54,4 +69,26 @@ int Plateau::getNbMouvements() const {
 
 int Plateau::getNbMouvementsMax() const {
     return nbMouvementsMax;
+}
+
+const std::set<Position>& Plateau::getValidPositions() const {
+    return validPositions;
+}
+
+const std::vector<Piece*>& Plateau::getPieces() const {
+    return pieces;
+}
+
+PieceOperateur* Plateau::getOperateurAtPosition(const Position& position) const {
+    for (const auto& piece : pieces) {
+        for (const auto& pos : piece->getPositions()) {
+            if (pos == position) {
+                PieceOperateur* operateur = dynamic_cast<PieceOperateur*>(piece);
+                if (operateur) {
+                    return operateur;
+                }
+            }
+        }
+    }
+    return nullptr;
 }

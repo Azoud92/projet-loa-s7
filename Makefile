@@ -1,16 +1,20 @@
 CC = g++ -Wall -std=c++11
 CCO = $(CC) -c $< -o $@
-OBJECTS = $(BUILD_DIR)/Position.o $(BUILD_DIR)/Piece.o $(BUILD_DIR)/PieceConcrete.o $(BUILD_DIR)/PieceOperateur.o $(BUILD_DIR)/OperateurDeplacement.o $(BUILD_DIR)/Plateau.o $(BUILD_DIR)/Main.o # Liste des objets intermédiaires
+OBJECTS = $(BUILD_DIR)/Position.o $(BUILD_DIR)/Piece.o $(BUILD_DIR)/PieceConcrete.o $(BUILD_DIR)/PieceOperateur.o $(BUILD_DIR)/OperateurDeplacement.o $(BUILD_DIR)/Plateau.o $(BUILD_DIR)/Vue.o $(BUILD_DIR)/Controleur.o $(BUILD_DIR)/Main.o # Liste des objets intermédiaires
 EXEC = game
 BUILD_DIR = _build
 
 SRC_DIR = src
 MODEL_DIR = $(SRC_DIR)/model
+VIEW_DIR = $(SRC_DIR)/view
+CONTROLLER_DIR = $(SRC_DIR)/controller
 HPP_DIR = hpp
 CPP_DIR = cpp
 
+SFML_LIBS = -lsfml-graphics -lsfml-window -lsfml-system
+
 all : $(BUILD_DIR) $(OBJECTS)
-	$(CC) -o $(EXEC) $(OBJECTS)
+	$(CC) -o $(EXEC) $(OBJECTS) $(SFML_LIBS)
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -33,7 +37,13 @@ $(BUILD_DIR)/OperateurDeplacement.o : $(MODEL_DIR)/$(CPP_DIR)/OperateurDeplaceme
 $(BUILD_DIR)/Plateau.o : $(MODEL_DIR)/$(CPP_DIR)/Plateau.cpp $(MODEL_DIR)/$(HPP_DIR)/Plateau.hpp
 	$(CCO)
 
-$(BUILD_DIR)/Main.o : Main.cpp
+$(BUILD_DIR)/Vue.o : $(VIEW_DIR)/Vue.cpp $(VIEW_DIR)/Vue.hpp
+	$(CCO)
+
+$(BUILD_DIR)/Controleur.o : $(CONTROLLER_DIR)/Controleur.cpp $(CONTROLLER_DIR)/Controleur.hpp
+	$(CCO)
+
+$(BUILD_DIR)/Main.o : $(SRC_DIR)/main.cpp
 	$(CCO)
 
 clean :

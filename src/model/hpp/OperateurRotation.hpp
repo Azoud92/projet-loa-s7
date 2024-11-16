@@ -52,6 +52,12 @@ class OperateurRotation : public PieceOperateur {
          * @param p Position à transformer
          */
         virtual void mapPosition(Position &p) const;
+
+        /**
+         * @brief Renvoie l'orientation de la rotation
+         * @return L'orientation de la rotation
+         */
+        OrientationRotation getSens() const;
 };
 
 #endif // OPERATEUR_ROTATION_HPP

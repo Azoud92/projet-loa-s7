@@ -43,13 +43,19 @@ class OperateurDeplacement : public PieceOperateur {
          * @param x La pièce à visiter et à transformer
          */
         virtual void visit(OperateurDeplacement &x) const;
-        // virtual void visit(OperateurRotation &x) const;
-        // virtual void visit(OperateurSymetrie &x) const;
+        virtual void visit(OperateurRotation &x) const;
+        virtual void visit(OperateurSymetrie &x) const;
 
         /**
          * @brief Transforme une position en appliquant le déplacement dans le sens courant (selon l'enum).
          */
         virtual void mapPosition(Position &p) const;
+
+        /**
+         * @brief Renvoie l'orientation du déplacement
+         * @return L'orientation du déplacement
+         */
+        OrientationDeplacement getSens() const;
 };
 
 #endif // OPERATEUR_DEPLACEMENT_HPP

@@ -52,6 +52,12 @@ class OperateurSymetrie : public PieceOperateur {
          * @param p Position à transformer
          */
         virtual void mapPosition(Position &p) const;
+
+        /**
+         * @brief Renvoie l'orientation de la symétrie
+         * @return L'orientation de la symétrie
+         */
+        OrientationSymetrie getSens() const;
 };
 
 #endif // OPERATEUR_SYMETRIE_HPP

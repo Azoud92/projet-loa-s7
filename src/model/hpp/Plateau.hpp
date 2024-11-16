@@ -4,7 +4,9 @@
 #include <set>
 #include <map>
 #include "Position.hpp"
-#include "Piece.hpp"
+#include "PieceOperateur.hpp"
+
+class Piece;
 
 /**
  * @class Plateau
@@ -13,23 +15,23 @@
 class Plateau final {
     private:
         std::set<Position> validPositions; // Les positions valides du plateau (étant donné que celui-ci n'est pas régulier)
-        std::map<Position, Piece*> piecesPositions; // Les pièces placées sur le plateau
         std::map<Piece*, std::set<Position>> zonesArrivees; // Les positions d'arrivée pour chaque pièce
+        std::vector<Piece*> pieces; // Les pièces placées sur le plateau
         int nbMouvements; // Le nombre de mouvements effectués
         const int nbMouvementsMax; // Le nombre de mouvements maximum autorisés
     public:
         /**
          * @brief Constructeur de Plateau
          * @param validPositions Les positions valides du plateau
-         * @param piecesPositions Les pièces placées sur le plateau
          * @param zonesArrivees Les positions d'arrivée pour chaque pièce
+         * @param pieces Les pièces placées sur le plateau
          * @param nbMouvementsMax Le nombre de mouvements maximum autorisés
          * @return Une nouvelle instance de Plateau
          * @throws std::invalid_argument si une position de pièce ou de zone d'arrivée n'est pas valide
          */
         Plateau(const std::set<Position>& validPositions,
-                const std::map<Position, Piece*>& piecesPositions,
                 const std::map<Piece*, std::set<Position>>& zonesArrivees,
+                const std::vector<Piece*>& pieces,
                 int nbMouvementsMax);
 
         /**
@@ -63,6 +65,25 @@ class Plateau final {
          * @return Le nombre de mouvements maximum autorisés
          */
         int getNbMouvementsMax() const;
+
+        /**
+         * @brief Renvoie la liste des positions valides du plateau
+         * @return La liste des positions valides du plateau
+         */
+        const std::set<Position>& getValidPositions() const;
+
+        /**
+         * @brief Renvoie la liste des pièces placées sur le plateau
+         * @return La liste des pièces placées sur le plateau
+         */
+        const std::vector<Piece*>& getPieces() const;
+
+        /**
+         * @brief Renvoie la PieceOperateur sur la position si il y en a
+         * @param position La position à tester
+         * @return La PieceOperateur sur la position si il y en a, nullptr sinon
+         */
+        PieceOperateur* getOperateurAtPosition(const Position& position) const;
 };
 
 #endif // PLATEAU_HPP

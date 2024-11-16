@@ -4,6 +4,8 @@
 #include "PieceConcrete.hpp"
 
 class OperateurDeplacement;
+class OperateurRotation;
+class OperateurSymetrie;
 
 /**
  * @class PieceOperateur
@@ -66,8 +68,8 @@ class PieceOperateur : public Piece {
          * @param v L'opérateur de déplacement à visiter et à transformer
          */
         virtual void visit(OperateurDeplacement &v) const = 0;
-        // virtual void visit(OperateurRotation &v) const = 0;
-        // virtual void visit(OperateurSymetrie &v) const = 0;
+        virtual void visit(OperateurRotation &v) const = 0;
+        virtual void visit(OperateurSymetrie &v) const = 0;
 
         /**
          * @brief Accepte un opérateur de pièce pour une interaction.
@@ -78,6 +80,18 @@ class PieceOperateur : public Piece {
          * @param v Référence à l'opérateur de pièce à accepter.
          */
         virtual void accept(const PieceOperateur &v) = 0;
+
+        /**
+         * @brief Renvoie la position d'origine de l'opérateur
+         * @return La position d'origine de l'opérateur
+         */
+        Position getPosition() const;
+
+        /**
+         * @brief Définit la position d'origine de l'opérateur
+         * @param newPosition La nouvelle position d'origine de l'opérateur
+         */
+        void setPosition(const Position &newPosition);
 };
 
 #endif // PIECE_OPERATEUR_HPP
