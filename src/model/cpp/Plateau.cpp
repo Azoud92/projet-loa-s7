@@ -81,13 +81,9 @@ const std::vector<Piece*>& Plateau::getPieces() const {
 
 PieceOperateur* Plateau::getOperateurAtPosition(const Position& position) const {
     for (const auto& piece : pieces) {
-        for (const auto& pos : piece->getPositions()) {
-            if (pos == position) {
-                PieceOperateur* operateur = dynamic_cast<PieceOperateur*>(piece);
-                if (operateur) {
-                    return operateur;
-                }
-            }
+        auto* op = piece->getOperateur(position);
+        if (op != nullptr) {
+            return op;
         }
     }
     return nullptr;

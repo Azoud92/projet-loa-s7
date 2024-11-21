@@ -2,6 +2,8 @@
 #include <iostream>
 #include <climits>
 #include "../model/hpp/OperateurDeplacement.hpp"
+#include "../model/hpp/OperateurRotation.hpp"
+#include "../model/hpp/OperateurSymetrie.hpp"
 
 Vue::Vue(Plateau& plateau) : plateau(plateau), trame(sf::Lines) {
     int minX = INT_MAX, minY = INT_MAX, maxX = INT_MIN, maxY = INT_MIN;
@@ -30,7 +32,15 @@ Vue::Vue(Plateau& plateau) : plateau(plateau), trame(sf::Lines) {
         std::cerr << "Erreur lors du chargement de l'image" << std::endl;
     }
 
-    if (!texture_fleche.loadFromFile("src/img/fleche.png")) {
+    if (!texture_deplacement.loadFromFile("src/img/fleche_deplacement.png")) {
+        std::cerr << "Erreur lors du chargement de l'image de la flèche" << std::endl;
+    }
+
+    if (!texture_rotation.loadFromFile("src/img/fleche_rotation.png")) {
+        std::cerr << "Erreur lors du chargement de l'image de la flèche" << std::endl;
+    }
+
+    if (!texture_symetrie.loadFromFile("src/img/fleche_symetrie.png")) {
         std::cerr << "Erreur lors du chargement de l'image de la flèche" << std::endl;
     }
 
@@ -45,38 +55,69 @@ Vue::Vue(Plateau& plateau) : plateau(plateau), trame(sf::Lines) {
             pieceShape.setTexture(&texture_rouge);
             piecesShapes.push_back(pieceShape);
 
-             if (auto* operateurDeplacement = dynamic_cast<OperateurDeplacement*>(piece)) {
-                if (pos == operateurDeplacement->getPosition()) {
-                    sf::Sprite arrowSprite;
-                    arrowSprite.setTexture(texture_fleche);
-                    arrowSprite.setPosition(x + TILE_SIZE / 2, y + TILE_SIZE / 2);
-                    arrowSprite.setScale(static_cast<float>(TILE_SIZE) / texture_fleche.getSize().x, static_cast<float>(TILE_SIZE) / texture_fleche.getSize().y);
-                    arrowSprite.setOrigin(texture_fleche.getSize().x / 2, texture_fleche.getSize().y / 2);
+            if (auto* operateur = plateau.getOperateurAtPosition(pos)) {
+                if (pos == operateur->getPosition()) {
+                    if (auto* operateurDeplacement = dynamic_cast<OperateurDeplacement*>(operateur)) {
+                        sf::Sprite deplacementSprite;
+                        deplacementSprite.setTexture(texture_deplacement);
+                        deplacementSprite.setPosition(x + TILE_SIZE / 2, y + TILE_SIZE / 2);
+                        deplacementSprite.setScale(static_cast<float>(TILE_SIZE) / texture_deplacement.getSize().x, static_cast<float>(TILE_SIZE) / texture_deplacement.getSize().y);
+                        deplacementSprite.setOrigin(texture_deplacement.getSize().x / 2, texture_deplacement.getSize().y / 2);
 
-                    switch (operateurDeplacement->getSens()) {
-                        case EST:
-                            arrowSprite.setRotation(0);
-                            std::cout << "Rotation 0" << std::endl;
-                            break;
-                        case SUD:
-                            arrowSprite.setRotation(90);
-                            std::cout << "Rotation 90" << std::endl;
-                            break;
-                        case OUEST:
-                            arrowSprite.setRotation(180);
-                            std::cout << "Rotation 180" << std::endl;
-                            break;
-                        case NORD:
-                            arrowSprite.setRotation(270);
-                            std::cout << "Rotation 270" << std::endl;
-                            break;
+                        switch (operateurDeplacement->getSens()) {
+                            case EST:
+                                deplacementSprite.setRotation(0);
+                                break;
+                            case SUD:
+                                deplacementSprite.setRotation(90);
+                                break;
+                            case OUEST:
+                                deplacementSprite.setRotation(180);
+                                break;
+                            case NORD:
+                                deplacementSprite.setRotation(270);
+                                break;
+                        }
+                        piecesSprites.push_back(deplacementSprite);
+
+                    } else if (auto* operateurRotation = dynamic_cast<OperateurRotation*>(operateur)) {
+                        sf::Sprite rotationSprite;
+                        rotationSprite.setTexture(texture_rotation);
+                        rotationSprite.setPosition(x + TILE_SIZE / 2, y + TILE_SIZE / 2);
+                        rotationSprite.setScale(static_cast<float>(TILE_SIZE) / texture_rotation.getSize().x, static_cast<float>(TILE_SIZE) / texture_rotation.getSize().y);
+                        rotationSprite.setOrigin(texture_rotation.getSize().x / 2, texture_rotation.getSize().y / 2);
+
+                        switch (operateurRotation->getSens()) {
+                            case HORAIRE:
+                                rotationSprite.setScale(-rotationSprite.getScale().x, rotationSprite.getScale().y);
+                                break;
+                            case ANTI_HORAIRE:
+                                break;
+                        }
+                        piecesSprites.push_back(rotationSprite);
+                    } else if (auto* operateurSymetrie = dynamic_cast<OperateurSymetrie*>(operateur)) {
+                        sf::Sprite symetrieSprite;
+                        symetrieSprite.setTexture(texture_symetrie);
+                        symetrieSprite.setPosition(x + TILE_SIZE / 2, y + TILE_SIZE / 2);
+                        symetrieSprite.setScale(static_cast<float>(TILE_SIZE) / texture_symetrie.getSize().x, static_cast<float>(TILE_SIZE) / texture_symetrie.getSize().y);
+                        symetrieSprite.setOrigin(texture_symetrie.getSize().x / 2, texture_symetrie.getSize().y / 2);
+
+                        switch (operateurSymetrie->getSens()) {
+                            case HORIZONTALE:
+                                symetrieSprite.setRotation(0);
+                                break;
+                            case VERTICALE:
+                                symetrieSprite.setRotation(90);
+                                break;
+                        }
+                        piecesSprites.push_back(symetrieSprite);
                     }
-                piecesSprites.push_back(arrowSprite);
+
+                    
                 }
             }
         }
     }
-
 }
 
 void Vue::dessiner(sf::RenderWindow& window) {
@@ -120,29 +161,64 @@ void Vue::mettreAJour() {
             pieceShape.setTexture(&texture_rouge);
             piecesShapes.push_back(pieceShape);
 
-            if (auto* operateurDeplacement = dynamic_cast<OperateurDeplacement*>(piece)) {
-                if (pos == operateurDeplacement->getPosition()) {
-                    sf::Sprite arrowSprite;
-                    arrowSprite.setTexture(texture_fleche);
-                    arrowSprite.setPosition(x + TILE_SIZE / 2, y + TILE_SIZE / 2);
-                    arrowSprite.setScale(static_cast<float>(TILE_SIZE) / texture_fleche.getSize().x, static_cast<float>(TILE_SIZE) / texture_fleche.getSize().y);
-                    arrowSprite.setOrigin(texture_fleche.getSize().x / 2, texture_fleche.getSize().y / 2);
+            if (auto* operateur = plateau.getOperateurAtPosition(pos)) {
+                if (pos == operateur->getPosition()) {
+                    if (auto* operateurDeplacement = dynamic_cast<OperateurDeplacement*>(operateur)) {
+                        sf::Sprite deplacementSprite;
+                        deplacementSprite.setTexture(texture_deplacement);
+                        deplacementSprite.setPosition(x + TILE_SIZE / 2, y + TILE_SIZE / 2);
+                        deplacementSprite.setScale(static_cast<float>(TILE_SIZE) / texture_deplacement.getSize().x, static_cast<float>(TILE_SIZE) / texture_deplacement.getSize().y);
+                        deplacementSprite.setOrigin(texture_deplacement.getSize().x / 2, texture_deplacement.getSize().y / 2);
 
-                    switch (operateurDeplacement->getSens()) {
-                        case EST:
-                            arrowSprite.setRotation(0);
-                            break;
-                        case SUD:
-                            arrowSprite.setRotation(90);
-                            break;
-                        case OUEST:
-                            arrowSprite.setRotation(180);
-                            break;
-                        case NORD:
-                            arrowSprite.setRotation(270);
-                            break;
+                        switch (operateurDeplacement->getSens()) {
+                            case EST:
+                                deplacementSprite.setRotation(0);
+                                break;
+                            case SUD:
+                                deplacementSprite.setRotation(90);
+                                break;
+                            case OUEST:
+                                deplacementSprite.setRotation(180);
+                                break;
+                            case NORD:
+                                deplacementSprite.setRotation(270);
+                                break;
+                        }
+                        piecesSprites.push_back(deplacementSprite);
+                    } else if (auto* operateurRotation = dynamic_cast<OperateurRotation*>(operateur)) {
+                        sf::Sprite rotationSprite;
+                        rotationSprite.setTexture(texture_rotation);
+                        rotationSprite.setPosition(x + TILE_SIZE / 2, y + TILE_SIZE / 2);
+                        rotationSprite.setScale(static_cast<float>(TILE_SIZE) / texture_rotation.getSize().x, static_cast<float>(TILE_SIZE) / texture_rotation.getSize().y);
+                        rotationSprite.setOrigin(texture_rotation.getSize().x / 2, texture_rotation.getSize().y / 2);
+
+                        switch (operateurRotation->getSens()) {
+                            case HORAIRE:
+                                rotationSprite.setScale(-rotationSprite.getScale().x, rotationSprite.getScale().y);
+                                break;
+                            case ANTI_HORAIRE:
+                                break;
+                        }
+                        piecesSprites.push_back(rotationSprite);
+                        
+                    } else if (auto* operateurSymetrie = dynamic_cast<OperateurSymetrie*>(operateur)) {
+                        sf::Sprite symetrieSprite;
+                        symetrieSprite.setTexture(texture_symetrie);
+                        symetrieSprite.setPosition(x + TILE_SIZE / 2, y + TILE_SIZE / 2);
+                        symetrieSprite.setScale(static_cast<float>(TILE_SIZE) / texture_symetrie.getSize().x, static_cast<float>(TILE_SIZE) / texture_symetrie.getSize().y);
+                        symetrieSprite.setOrigin(texture_symetrie.getSize().x / 2, texture_symetrie.getSize().y / 2);
+
+                        switch (operateurSymetrie->getSens()) {
+                            case HORIZONTALE:
+                                symetrieSprite.setRotation(0);
+                                break;
+                            case VERTICALE:
+                                symetrieSprite.setRotation(90);
+                                break;
+                        }
+                        piecesSprites.push_back(symetrieSprite);
                     }
-                    piecesSprites.push_back(arrowSprite);
+
                 }
             }
         }

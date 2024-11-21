@@ -2,6 +2,9 @@
 #define OPERATEUR_SYMETRIE_HPP
 
 #include "PieceOperateur.hpp"
+#include "OperateurDeplacement.hpp"
+#include "OperateurRotation.hpp"
+#include "Plateau.hpp"
 
 /**
  * @enum OrientationSymetrie
@@ -43,8 +46,8 @@ class OperateurSymetrie : public PieceOperateur {
          * @param x La pièce à visiter et à transformer
          */
         virtual void visit(OperateurSymetrie &x) const;
-        // virtual void visit(OperateurDeplacement &x) const;
-        // virtual void visit(OperateurRotation &x) const;
+        virtual void visit(OperateurDeplacement &x) const;
+        virtual void visit(OperateurRotation &x) const;
 
         /**
          * @brief Transforme une position en appliquant la symétrie dans le sens courant (selon l'enum).
@@ -58,6 +61,10 @@ class OperateurSymetrie : public PieceOperateur {
          * @return L'orientation de la symétrie
          */
         OrientationSymetrie getSens() const;
+
+        OperateurSymetrie& operator++();
+
+        bool operationIsValid(const Plateau& plateau) const override;
 };
 
 #endif // OPERATEUR_SYMETRIE_HPP

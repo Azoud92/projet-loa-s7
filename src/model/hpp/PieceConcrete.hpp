@@ -45,6 +45,8 @@ class PieceConcrete : public Piece {
          * @param v L'opérateur de transformation à accepter
          */
         void accept(const PieceOperateur &v);
+
+        PieceOperateur* getOperateur(const Position& position) const override;
 };
 
 #endif // PIECE_CONCRETE_HPP

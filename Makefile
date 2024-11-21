@@ -1,6 +1,6 @@
 CC = g++ -Wall -std=c++11
 CCO = $(CC) -c $< -o $@
-OBJECTS = $(BUILD_DIR)/Position.o $(BUILD_DIR)/Piece.o $(BUILD_DIR)/PieceConcrete.o $(BUILD_DIR)/PieceOperateur.o $(BUILD_DIR)/OperateurDeplacement.o $(BUILD_DIR)/Plateau.o $(BUILD_DIR)/Vue.o $(BUILD_DIR)/Controleur.o $(BUILD_DIR)/Main.o # Liste des objets intermédiaires
+OBJECTS = $(BUILD_DIR)/Position.o $(BUILD_DIR)/Piece.o $(BUILD_DIR)/PieceConcrete.o $(BUILD_DIR)/PieceOperateur.o $(BUILD_DIR)/OperateurDeplacement.o $(BUILD_DIR)/OperateurRotation.o $(BUILD_DIR)/OperateurSymetrie.o $(BUILD_DIR)/Plateau.o $(BUILD_DIR)/Vue.o $(BUILD_DIR)/Controleur.o $(BUILD_DIR)/Main.o # Liste des objets intermédiaires
 EXEC = game
 BUILD_DIR = _build
 
@@ -32,6 +32,12 @@ $(BUILD_DIR)/PieceOperateur.o : $(MODEL_DIR)/$(CPP_DIR)/PieceOperateur.cpp $(MOD
 	$(CCO)
 
 $(BUILD_DIR)/OperateurDeplacement.o : $(MODEL_DIR)/$(CPP_DIR)/OperateurDeplacement.cpp $(MODEL_DIR)/$(HPP_DIR)/OperateurDeplacement.hpp
+	$(CCO)
+
+$(BUILD_DIR)/OperateurRotation.o : $(MODEL_DIR)/$(CPP_DIR)/OperateurRotation.cpp $(MODEL_DIR)/$(HPP_DIR)/OperateurRotation.hpp
+	$(CCO)
+
+$(BUILD_DIR)/OperateurSymetrie.o : $(MODEL_DIR)/$(CPP_DIR)/OperateurSymetrie.cpp $(MODEL_DIR)/$(HPP_DIR)/OperateurSymetrie.hpp
 	$(CCO)
 
 $(BUILD_DIR)/Plateau.o : $(MODEL_DIR)/$(CPP_DIR)/Plateau.cpp $(MODEL_DIR)/$(HPP_DIR)/Plateau.hpp

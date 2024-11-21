@@ -20,7 +20,9 @@ private:
     std::vector<sf::RectangleShape> piecesShapes;
     std::vector<sf::Sprite> piecesSprites;
     sf::Texture texture_rouge;
-    sf::Texture texture_fleche;
+    sf::Texture texture_deplacement;
+    sf::Texture texture_rotation;
+    sf::Texture texture_symetrie;
     int TILE_SIZE = 64;
     int MARGIN_LEFT = 100, MARGIN_TOP = 100;
 };

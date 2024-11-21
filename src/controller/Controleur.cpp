@@ -14,19 +14,19 @@ void Controleur::gererEvenements(sf::RenderWindow& window) {
             sf::Vector2i mousePos = sf::Mouse::getPosition(window);
             sf::Vector2f worldPos = window.mapPixelToCoords(mousePos);
 
-            std::cout << "Mouse clicked at: " << worldPos.x << ", " << worldPos.y << std::endl;
-
             for (const auto& piece : plateau.getPieces()) {
                 for (const auto& pos : piece->getPositions()) {
                     int TILE_SIZE = vue.getTileSize();
                     sf::FloatRect pieceBounds(pos.getX() * TILE_SIZE + vue.getMarginLeft(), pos.getY() * TILE_SIZE + vue.getMarginTop(), TILE_SIZE, TILE_SIZE);
-                    std::cout << "Checking piece at: " << pos.getX() * TILE_SIZE << ", " << pos.getY() * TILE_SIZE << std::endl;
                     if (pieceBounds.contains(worldPos)) {
-                        std::cout << "Piece cliquée" << std::endl;
-                        auto* PieceOperateur = plateau.getOperateurAtPosition(pos);
-                        if (PieceOperateur->getPosition() == pos) {
-                            std::cout << "Operateur trouvé" << std::endl;
-                            PieceOperateur->trigger(pos, *piece);
+                        auto* op = plateau.getOperateurAtPosition(pos);
+                        if (op == nullptr) {
+                            return;
+                        }
+                        if (op->getPosition() == pos) {
+                            if(op->operationIsValid(plateau)){
+                                op->trigger(pos, *piece);
+                            }
                         }
                         vue.mettreAJour();
                         return;

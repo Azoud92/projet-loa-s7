@@ -46,6 +46,8 @@ class Piece {
          * @param v L'opérateur de transformation à accepter
          */
         virtual void accept(const PieceOperateur &v) = 0;
+
+        virtual PieceOperateur* getOperateur(const Position& position) const = 0;
 };
 
 #endif // PIECE_HPP

@@ -44,3 +44,20 @@ Position PieceOperateur::getPosition() const {
 void PieceOperateur::setPosition(const Position &newPosition) {
     position = newPosition;
 }
+
+PieceOperateur* PieceOperateur::getOperateur(const Position& position) const {
+    if (this->position == position) {
+        return (PieceOperateur*)this;
+    }
+    return source.getOperateur(position);
+}
+
+bool PieceOperateur::isNotInPiece(const Position &position) const {
+    const auto& positions = source.getPositions();
+    for(const auto& pos : positions) {
+        if (pos == position) {
+            return false;
+        }
+    }
+    return true;
+}

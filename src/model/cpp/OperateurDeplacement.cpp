@@ -1,6 +1,4 @@
 #include "../hpp/OperateurDeplacement.hpp"
-#include "../hpp/OperateurRotation.hpp"
-#include "../hpp/OperateurSymetrie.hpp"
 
 OperateurDeplacement::OperateurDeplacement(Piece &source, const Position &position, OrientationDeplacement sens): PieceOperateur{source, position}, sens{sens} {}
 
@@ -14,9 +12,13 @@ void OperateurDeplacement::visit(OperateurDeplacement &x) const {
 }
 
 void OperateurDeplacement::visit(OperateurRotation &x) const {
+    mapPosition(x.position);
+    x.source.accept(*this);
 }
 
 void OperateurDeplacement::visit(OperateurSymetrie &x) const {
+    mapPosition(x.position);
+    x.source.accept(*this);
 }
 
 void OperateurDeplacement::mapPosition(Position &p) const {
@@ -38,4 +40,66 @@ void OperateurDeplacement::mapPosition(Position &p) const {
 
 OrientationDeplacement OperateurDeplacement::getSens() const {
     return sens;
+}
+
+OperateurDeplacement& OperateurDeplacement::operator++() {
+    switch (sens) {
+        case NORD:
+            sens = EST;
+            break;
+        case EST:
+            sens = SUD;
+            break;
+        case SUD:
+            sens = OUEST;
+            break;
+        case OUEST:
+            sens = NORD;
+            break;
+    }
+    return *this;
+}
+
+OperateurDeplacement& OperateurDeplacement::operator--() {
+    switch (sens) {
+        case NORD:
+            sens = OUEST;
+            break;
+        case OUEST:
+            sens = SUD;
+            break;
+        case SUD:
+            sens = EST;
+            break;
+        case EST:
+            sens = NORD;
+            break;
+    }
+    return *this;
+}
+
+OperateurDeplacement& OperateurDeplacement::operator+=(int n) {
+    for (int i = 0; i < n; ++i) {
+        ++(*this);
+    }
+    return *this;
+}
+
+bool OperateurDeplacement::operationIsValid(const Plateau& plateau) const {
+    std::vector<Position> newPositions;
+    for (const auto &p : source.getPositions()) {
+        Position newPosition = p;
+        try{
+            mapPosition(newPosition);
+        } catch (std::exception &e) {
+            return false;
+        }
+        newPositions.push_back(newPosition);
+    }
+    for (const auto &pos : newPositions) {
+        if (!plateau.isPositionValid(pos) || (!plateau.isPositionEmpty(pos) && this->isNotInPiece(pos))){
+            return false;
+        }
+    }
+    return true;
 }

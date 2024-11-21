@@ -2,6 +2,9 @@
 #define OPERATEUR_DEPLACEMENT_HPP
 
 #include "PieceOperateur.hpp"
+#include "OperateurRotation.hpp"
+#include "OperateurSymetrie.hpp"
+#include "Plateau.hpp"
 
 /**
  * @enum OrientationDeplacement
@@ -56,6 +59,13 @@ class OperateurDeplacement : public PieceOperateur {
          * @return L'orientation du déplacement
          */
         OrientationDeplacement getSens() const;
+
+        // Opérateurs de préfixe
+        OperateurDeplacement& operator++();
+        OperateurDeplacement& operator--();
+        OperateurDeplacement& operator+=(int n);
+
+        bool operationIsValid(const Plateau& plateau) const override;
 };
 
 #endif // OPERATEUR_DEPLACEMENT_HPP

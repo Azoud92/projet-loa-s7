@@ -2,6 +2,9 @@
 #define OPERATEUR_ROTATION_HPP
 
 #include "PieceOperateur.hpp"
+#include "OperateurDeplacement.hpp"
+#include "OperateurSymetrie.hpp"
+#include "Plateau.hpp"
 
 /**
  * @enum OrientationRotation
@@ -43,8 +46,8 @@ class OperateurRotation : public PieceOperateur {
          * @param x La pièce à visiter et à transformer
          */
         virtual void visit(OperateurRotation &x) const;
-        // virtual void visit(OperateurDeplacement &x) const;
-        // virtual void visit(OperateurSymetrie &x) const;
+        virtual void visit(OperateurDeplacement &x) const;
+        virtual void visit(OperateurSymetrie &x) const;
 
         /**
          * @brief Transforme une position en appliquant la rotation dans le sens courant (selon l'enum).
@@ -58,6 +61,10 @@ class OperateurRotation : public PieceOperateur {
          * @return L'orientation de la rotation
          */
         OrientationRotation getSens() const;
+
+        OperateurRotation& operator++();
+        
+        bool operationIsValid(const Plateau& plateau) const override;
 };
 
 #endif // OPERATEUR_ROTATION_HPP
