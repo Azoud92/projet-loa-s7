@@ -84,6 +84,14 @@ class Plateau final {
          * @return La PieceOperateur sur la position si il y en a, nullptr sinon
          */
         PieceOperateur* getOperateurAtPosition(const Position& position) const;
+
+        bool isInArrivalZone(const Position& position) const;
+
+        const std::map<Piece*, std::set<Position>>& getZonesArrivees() const;
+
+        void incrementNbMouvements();
+
+        bool maxMouvementsReached() const;
 };
 
 #endif // PLATEAU_HPP

@@ -88,3 +88,25 @@ PieceOperateur* Plateau::getOperateurAtPosition(const Position& position) const 
     }
     return nullptr;
 }
+
+bool Plateau::isInArrivalZone(const Position& position) const {
+    for (const auto& pair : zonesArrivees) {
+        const auto& positions = pair.second;
+        if (positions.find(position) != positions.end()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+const std::map<Piece*, std::set<Position>>& Plateau::getZonesArrivees() const {
+    return zonesArrivees;
+}
+
+void Plateau::incrementNbMouvements() {
+    nbMouvements++;
+}
+
+bool Plateau::maxMouvementsReached() const {
+    return nbMouvements >= nbMouvementsMax;
+}

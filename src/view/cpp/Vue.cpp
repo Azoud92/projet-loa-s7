@@ -1,17 +1,30 @@
-#include "Vue.hpp"
+#include "../hpp/Vue.hpp"
 #include <iostream>
 #include <climits>
-#include "../model/hpp/OperateurDeplacement.hpp"
-#include "../model/hpp/OperateurRotation.hpp"
-#include "../model/hpp/OperateurSymetrie.hpp"
+#include "../../model/hpp/OperateurDeplacement.hpp"
+#include "../../model/hpp/OperateurRotation.hpp"
+#include "../../model/hpp/OperateurSymetrie.hpp"
 
 Vue::Vue(Plateau& plateau) : plateau(plateau), trame(sf::Lines) {
+    std::srand(std::time(nullptr));
+
     int minX = INT_MAX, minY = INT_MAX, maxX = INT_MIN, maxY = INT_MIN;
     for (const auto& pos : plateau.getValidPositions()) {
         if (pos.getX() < minX) minX = pos.getX();
         if (pos.getY() < minY) minY = pos.getY();
         if (pos.getX() > maxX) maxX = pos.getX();
         if (pos.getY() > maxY) maxY = pos.getY();
+    }
+
+    // on initialise les couleurs des zones d'arrivée de chaque pièce
+    for (const auto& pair : plateau.getZonesArrivees()) {
+        sf::Color color;
+        do {
+            color = sf::Color(rand() % 256, rand() % 256, rand() % 256);
+        } while ((color.r < 50 && color.g < 50 && color.b < 50) || // proche du noir
+                 (color.r > 205 && color.g > 205 && color.b > 205) || // proche du blanc
+                 (color.r < 50 && color.g > 205 && color.b > 205)); // proche du cyan
+        pieceColors[pair.first] = color;
     }
 
     // On crée les cases du plateau
@@ -21,12 +34,22 @@ Vue::Vue(Plateau& plateau) : plateau(plateau), trame(sf::Lines) {
 
         sf::RectangleShape rectangle(sf::Vector2f(TILE_SIZE, TILE_SIZE));
         rectangle.setPosition(x, y);
-        rectangle.setFillColor(sf::Color::Cyan);
-        rectangle.setOutlineColor(sf::Color::Blue);
+        if (plateau.isInArrivalZone(pos)) {
+            for (const auto& pair : plateau.getZonesArrivees()) {
+                if (pair.second.find(pos) != pair.second.end()) {
+                    rectangle.setFillColor(pieceColors[pair.first]);
+                    break;
+                }
+            }
+        } else {
+            rectangle.setFillColor(sf::Color::Cyan);
+        }
+        rectangle.setOutlineColor(sf::Color::Black);
         rectangle.setOutlineThickness(1);
 
         cases.push_back(rectangle);
     }
+
 
     if (!texture_rouge.loadFromFile("src/img/texture.jpg")) {
         std::cerr << "Erreur lors du chargement de l'image" << std::endl;

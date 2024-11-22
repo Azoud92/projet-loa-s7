@@ -1,9 +1,10 @@
 #include <SFML/Graphics.hpp>
 #include "model/hpp/Plateau.hpp"
-#include "view/Vue.hpp"
-#include "controller/Controleur.hpp"
+#include "view/hpp/Vue.hpp"
+#include "controller/hpp/Controleur.hpp"
 #include "model/hpp/PieceConcrete.hpp"
 #include "model/hpp/OperateurDeplacement.hpp"
+#include "view/hpp/UI.hpp"
 
 
 std::set<Position> creerPositionsValides(int x, int y) {
@@ -27,19 +28,45 @@ int main() {
     PieceOperateur* operateur5 = new OperateurSymetrie(*operateur4, Position(1, 2), VERTICALE);
     PieceOperateur* operateur6 = new OperateurRotation(*operateur5, Position(1, 1), ANTI_HORAIRE);
 
-    std::map<Piece*, std::set<Position>> zonesArrivees{ { operateur6, { Position(0, 2), Position(1, 2), Position(2, 2) } } };
-    std::vector<Piece*> pieces{ operateur6 };
-    Plateau plateau(validPositions, zonesArrivees, pieces, 10);
-    Vue vue(plateau);
-    Controleur controleur(plateau, vue);
+    Piece* piece2 = new PieceConcrete({ Position(5,5), Position(6,5), Position(7,5), Position(6,6) });
+    PieceOperateur* operateur7 = new OperateurDeplacement(*piece2, Position(5,5), EST);
+    PieceOperateur* operateur8 = new OperateurDeplacement(*operateur7, Position(7,5), SUD);
+    PieceOperateur* operateur9 = new OperateurRotation(*operateur8, Position(6,5), HORAIRE);
+    
+    Piece* piece1 = new PieceConcrete({ Position(0, 4)});
+    PieceOperateur* op3 = new OperateurDeplacement(*piece1, Position(0,4), EST);
 
-    sf::RenderWindow window(sf::VideoMode(800, 600), "Piece Out");
+    std::map<Piece*, std::set<Position>> zonesArrivees{ { operateur6, { Position(5,0), Position(6,0), Position(7,0), Position(5,1), Position(4,2), Position(5,2), Position(6,2) } }, 
+                                            { operateur9, { Position(0,6), Position(1,6), Position(2,6), Position(1,7) } },
+                                            { op3, { Position(3,4) } } };
+    
+    std::vector<Piece*> pieces{ operateur6, operateur9, op3 };
+    Plateau plateau(validPositions, zonesArrivees, pieces, 25);
+    Vue vue(plateau);
+    UI ui(plateau);
+    Controleur controleur(plateau, vue, ui);
+
+    sf::RenderWindow window(sf::VideoMode(800, 800), "Piece Out");
+    window.setPosition(sf::Vector2i(100, 100));
+
+    vue.mettreAJour();
+    ui.mettreAJour();
+    window.clear();
+    vue.dessiner(window);
+    ui.dessiner(window);
+    window.display();
 
     while (window.isOpen()) {
         controleur.gererEvenements(window);
-        vue.mettreAJour();
-        vue.dessiner(window);
-        
+
+        if (plateau.isLevelCompleted()) {
+        window.close();
+        std::cout << "Félicitations ! Vous avez terminé le niveau." << std::endl;
+        } 
+        else if (plateau.maxMouvementsReached()) {
+            window.close();
+            std::cout << "Vous avez perdu ! Vous avez dépassé le nombre de mouvements autorisés." << std::endl;
+        }
     }
 
     return 0;

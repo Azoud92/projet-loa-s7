@@ -1,7 +1,7 @@
-#include "Controleur.hpp"
-#include "../model/hpp/PieceOperateur.hpp"
+#include "../hpp/Controleur.hpp"
+#include "../../model/hpp/PieceOperateur.hpp"
 
-Controleur::Controleur(Plateau& plateau, Vue& vue) : plateau(plateau), vue(vue) {}
+Controleur::Controleur(Plateau& plateau, Vue& vue, UI& ui) : plateau(plateau), vue(vue), ui(ui) {}
 
 void Controleur::gererEvenements(sf::RenderWindow& window) {
     sf::Event event;
@@ -26,9 +26,17 @@ void Controleur::gererEvenements(sf::RenderWindow& window) {
                         if (op->getPosition() == pos) {
                             if(op->operationIsValid(plateau)){
                                 op->trigger(pos, *piece);
+                                plateau.incrementNbMouvements();
                             }
                         }
+                        
                         vue.mettreAJour();
+                        ui.mettreAJour();
+                        window.clear();
+                        vue.dessiner(window);
+                        ui.dessiner(window);
+                        window.display();
+
                         return;
                     }
                 }

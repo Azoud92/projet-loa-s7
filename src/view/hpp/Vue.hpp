@@ -2,7 +2,7 @@
 #define VUE_HPP
 
 #include <SFML/Graphics.hpp>
-#include "../model/hpp/Plateau.hpp"
+#include "../../model/hpp/Plateau.hpp"
 
 class Vue {
 public:
@@ -23,6 +23,7 @@ private:
     sf::Texture texture_deplacement;
     sf::Texture texture_rotation;
     sf::Texture texture_symetrie;
+    std::map<Piece*, sf::Color> pieceColors;
     int TILE_SIZE = 64;
     int MARGIN_LEFT = 100, MARGIN_TOP = 100;
 };
