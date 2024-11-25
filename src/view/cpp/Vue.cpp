@@ -5,8 +5,17 @@
 #include "../../model/hpp/OperateurRotation.hpp"
 #include "../../model/hpp/OperateurSymetrie.hpp"
 
-Vue::Vue(Plateau& plateau) : plateau(plateau), trame(sf::Lines) {
+Vue::Vue(Plateau& plateau, float width, float height) : plateau(plateau), width(width), height(height) {
     std::srand(std::time(nullptr));
+
+    if (!backgroundTexture.loadFromFile("src/img/background.jpg")) {
+        std::cerr << "Erreur lors du chargement de l'image de fond" << std::endl;
+    }
+    backgroundSprite.setTexture(backgroundTexture);
+    backgroundSprite.setScale(
+        width / backgroundTexture.getSize().x,
+        height / backgroundTexture.getSize().y
+    );
 
     int minX = INT_MAX, minY = INT_MAX, maxX = INT_MIN, maxY = INT_MIN;
     for (const auto& pos : plateau.getValidPositions()) {
@@ -147,6 +156,8 @@ void Vue::dessiner(sf::RenderWindow& window) {
     window.clear();
     window.setView(window.getDefaultView());
 
+    window.draw(backgroundSprite);
+
     for (const auto& rectangle : cases) {
         window.draw(rectangle);
     }
@@ -158,7 +169,7 @@ void Vue::dessiner(sf::RenderWindow& window) {
     for (const auto& pieceSprite : piecesSprites) {
         window.draw(pieceSprite);
     }
-
+    
     window.display();
 }
 

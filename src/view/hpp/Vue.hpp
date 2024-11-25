@@ -6,7 +6,7 @@
 
 class Vue {
 public:
-    Vue(Plateau& plateau);
+    Vue(Plateau& plateau, float width, float height);
     void dessiner(sf::RenderWindow& window);
     void mettreAJour();
     int getTileSize() const;
@@ -15,6 +15,7 @@ public:
 
 private:
     Plateau& plateau;
+    float width, height;
     sf::VertexArray trame;
     std::vector<sf::RectangleShape> cases;
     std::vector<sf::RectangleShape> piecesShapes;
@@ -23,6 +24,8 @@ private:
     sf::Texture texture_deplacement;
     sf::Texture texture_rotation;
     sf::Texture texture_symetrie;
+    sf::Texture backgroundTexture;
+    sf::Sprite backgroundSprite;
     std::map<Piece*, sf::Color> pieceColors;
     int TILE_SIZE = 64;
     int MARGIN_LEFT = 100, MARGIN_TOP = 100;

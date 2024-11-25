@@ -5,7 +5,7 @@ UI::UI(Plateau& plateau) : plateau(plateau) {
     if (!font.loadFromFile("src/fonts/current.otf")) {
         std::cerr << "Erreur lors du chargement de la police" << std::endl;
     }
-
+    
     mouvementsText.setFont(font);
     mouvementsText.setCharacterSize(24);
     mouvementsText.setFillColor(sf::Color::White);
