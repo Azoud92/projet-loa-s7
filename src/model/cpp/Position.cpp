@@ -1,11 +1,6 @@
 #include "../hpp/Position.hpp"
 
-Position::Position(int x, int y):
-    x{x}, y{y} {
-        if (x < 0 || y < 0) {
-            throw std::invalid_argument("x et y doivent être positifs");
-        }
-    }
+Position::Position(int x, int y): x{x}, y{y} {}
 
 std::ostream &operator<<(std::ostream &out, const Position &position) {
     out << "(" << position.x << ", " << position.y << ")";
@@ -29,15 +24,9 @@ int Position::getY() const {
 }
 
 void Position::setX(int x) {
-    if (x < 0) {
-        throw std::invalid_argument("x doit être positif");
-    }
     this->x = x;
 }
 
 void Position::setY(int y) {
-    if (y < 0) {
-        throw std::invalid_argument("y doit être positif");
-    }
     this->y = y;
 }

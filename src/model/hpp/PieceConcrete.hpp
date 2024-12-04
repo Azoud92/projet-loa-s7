@@ -51,6 +51,14 @@ class PieceConcrete : public Piece {
 
         void addHistory(const Position &position) override;
         Position getLatestPosition() override;
+
+        virtual void affiche() const override{ 
+            std::cout << "PieceConcrete : ";
+            for (const Position &pos : positions) {
+                std::cout << pos << " ";
+            }
+            std::cout << std::endl;
+        };
 };
 
 #endif // PIECE_CONCRETE_HPP

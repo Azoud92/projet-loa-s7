@@ -119,9 +119,11 @@ void Plateau::undo() {
         return;
     }
     Piece* piece = history.top();
-    piece->trigger(piece->getLatestPosition(), true);
+    Position p = piece->getLatestPosition();
+    piece->trigger(p, true);
     history.pop();
     nbMouvements--;
+
 }
 
 
@@ -129,3 +131,27 @@ void Plateau::addHistory(Piece* piece) {
     history.push(piece);
 }
 
+
+void Plateau::verify(){
+    for (Piece* piece : pieces){
+        for (const Position& pos : piece->getPositions()){
+            if (!isPositionValid(pos) || isPositionOccupiedByPiece(pos, piece)){
+                undo();
+                return;
+            }
+        }
+    }
+}
+
+bool Plateau::isPositionOccupiedByPiece(const Position& pos, const Piece* currentPiece) const {
+    for (const Piece* piece : pieces) {
+        if (piece != currentPiece) {
+            for (const Position& piecePos : piece->getPositions()) {
+                if (piecePos == pos) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}

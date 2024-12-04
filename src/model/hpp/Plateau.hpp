@@ -98,6 +98,10 @@ class Plateau final {
         void undo();
 
         void addHistory(Piece* piece);
+
+        void verify();
+
+        bool isPositionOccupiedByPiece(const Position& pos, const Piece* currentPiece) const;
 };
 
 #endif // PLATEAU_HPP

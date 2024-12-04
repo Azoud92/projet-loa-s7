@@ -108,15 +108,10 @@ class PieceOperateur : public Piece {
 
         PieceOperateur* getOperateur(const Position& position) const override;
 
-        /**
-         * @brief Vérifie si l'opération est valide
-         * @param plateau Référence au plateau de jeu
-         * @return true si l'opération est valide, false sinon
-         */
-        virtual bool operationIsValid(const Plateau& plateau) const = 0;
-
         void addHistory(const Position &position) override;
         Position getLatestPosition() override; 
+
+        virtual void affiche() const override = 0;
 };
 
 #endif // PIECE_OPERATEUR_HPP

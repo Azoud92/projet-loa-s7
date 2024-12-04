@@ -63,11 +63,14 @@ class OperateurRotation : public PieceOperateur {
         OrientationRotation getSens() const;
 
         OperateurRotation& operator++();
-        
-        bool operationIsValid(const Plateau& plateau) const override;
 
         void addHistory(const Position &position) override;
         Position getLatestPosition() override;
+
+        virtual void affiche() const override {
+            std::cout << "OperateurRotation : " << position << " sens = " << sens << std::endl;
+            source.affiche();
+        }
 };
 
 #endif // OPERATEUR_ROTATION_HPP

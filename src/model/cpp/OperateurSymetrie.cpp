@@ -43,16 +43,20 @@ void OperateurSymetrie::mapPosition(Position &p, bool reverse) const {
     switch (sens) {
         case HORIZONTALE:
             if (reverse) {
-                p = Position(position.getX() - x, position.getY() + y);
+                p.setX(position.getX() - x);
+                p.setY(position.getY() + y);
             } else {
-                p = Position(position.getX() + x, position.getY() - y);
+                p .setX(position.getX() + x);
+                p.setY(position.getY() - y);
             }
             break;
         case VERTICALE:
             if (reverse) {
-                p = Position(position.getX() + x, position.getY() - y);
+                p.setX(position.getX() + x);
+                p.setY(position.getY() - y);
             } else {
-                p = Position(position.getX() - x, position.getY() + y);
+                p.setX(position.getX() - x);
+                p.setY(position.getY() + y);
             }
             break;
     }
@@ -74,24 +78,6 @@ OperateurSymetrie& OperateurSymetrie::operator++() {
     return *this;
 }
 
-bool OperateurSymetrie::operationIsValid(const Plateau& plateau) const {
-    std::vector<Position> newPositions;
-    for (const Position &p : source.getPositions()) {
-        Position newPosition = p;
-        try{
-            mapPosition(newPosition);
-        } catch (std::exception &e) {
-            return false;
-        }
-        newPositions.push_back(newPosition);
-    }
-    for (const Position &pos : newPositions) {
-        if (!plateau.isPositionValid(pos) || (!plateau.isPositionEmpty(pos) && this->isNotInPiece(pos))){
-            return false;
-        }
-    }
-    return true;
-}
 
 void OperateurSymetrie::addHistory(const Position &position) {
     this->source.addHistory(position);

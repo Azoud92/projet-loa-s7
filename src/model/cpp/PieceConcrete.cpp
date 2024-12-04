@@ -10,7 +10,6 @@ const std::vector<Position>& PieceConcrete::getPositions() const {
 void PieceConcrete::trigger(const Position &position, Piece &origin, bool reverse) {}
 
 void PieceConcrete::accept(const PieceOperateur &v, bool reverse) {
-    std::cout << "PieceConcrete::accept" << std::endl;
     v.visit(*this, reverse);
 }
 

@@ -35,16 +35,20 @@ void OperateurRotation::mapPosition(Position &p, bool reverse) const {
     switch (sens) {
         case HORAIRE:
             if (reverse) {
-                p = Position(position.getX() + y, position.getY() - x);
+                p.setX(position.getX() + y);
+                p.setY(position.getY() - x);
             } else {
-                p = Position(position.getX() - y, position.getY() + x);
+                p.setX(position.getX() - y);
+                p.setY(position.getY() + x);
             }
             break;
         case ANTI_HORAIRE:
             if (reverse) {
-                p = Position(position.getX() - y, position.getY() + x);
+                p.setX(position.getX() - y);
+                p.setY(position.getY() + x);
             } else {
-                p = Position(position.getX() + y, position.getY() - x);
+                p.setX(position.getX() + y);
+                p.setY(position.getY() - x);
             }
             break;
     }
@@ -66,25 +70,6 @@ OperateurRotation& OperateurRotation::operator++() {
     return *this;
 }
 
-
-bool OperateurRotation::operationIsValid(const Plateau& plateau) const {
-    std::vector<Position> newPositions;
-    for (const Position &p : source.getPositions()) {
-        Position newPosition = p;
-        try{
-            mapPosition(newPosition);
-        } catch (std::exception &e) {
-            return false;
-        }
-        newPositions.push_back(newPosition);
-    }
-    for (const Position &pos : newPositions) {
-        if (!plateau.isPositionValid(pos) || (!plateau.isPositionEmpty(pos) && this->isNotInPiece(pos))){
-            return false;
-        }
-    }
-    return true;
-}
 
 void OperateurRotation::addHistory(const Position &position) {
     this->source.addHistory(position);

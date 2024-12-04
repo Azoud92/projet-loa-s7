@@ -66,10 +66,13 @@ class OperateurDeplacement : public PieceOperateur {
         OperateurDeplacement& operator+=(int n);
         OperateurDeplacement& operator-=(int n);
 
-        bool operationIsValid(const Plateau& plateau) const override;
-
         void addHistory(const Position &position) override;
         Position getLatestPosition() override;
+
+        virtual void affiche() const override{ 
+            std::cout << "OperateurDeplacement : " << position << " sens = " << sens << std::endl;
+            source.affiche();
+        };
 };
 
 #endif // OPERATEUR_DEPLACEMENT_HPP

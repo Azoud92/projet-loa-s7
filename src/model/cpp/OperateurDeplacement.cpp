@@ -7,9 +7,7 @@ void OperateurDeplacement::accept(const PieceOperateur &v, bool reverse) {
 }
 
 void OperateurDeplacement::visit(OperateurDeplacement &x, bool reverse) const {
-    std::cout << "Avant mapPosition : " << x.position << std::endl;
     mapPosition(x.position, reverse);
-    std::cout << "Après mapPosition : " << x.position << std::endl;
     x.source.accept(*this, reverse);
 }
 
@@ -24,23 +22,20 @@ void OperateurDeplacement::visit(OperateurSymetrie &x, bool reverse) const {
 }
 
 void OperateurDeplacement::mapPosition(Position &p, bool reverse) const {
-    std::cout << " OPERATEUR DEPLACEMENT Avant mapPosition : " << p.getX() << ", " << p.getY() 
-              << ", sens = " << sens << ", reverse = " << reverse << std::endl;
     switch (sens) {
         case NORD:
-            p = reverse ? Position(p.getX(), p.getY() + 1) : Position(p.getX(), p.getY() - 1);
+            reverse ? p.setY(p.getY() + 1) : p.setY(p.getY() - 1);
             break;
         case SUD:
-            p = reverse ? Position(p.getX(), p.getY() - 1) : Position(p.getX(), p.getY() + 1);
+            reverse ? p.setY(p.getY() - 1) : p.setY(p.getY() + 1);
             break;
         case EST:
-            p = reverse ? Position(p.getX() - 1, p.getY()) : Position(p.getX() + 1, p.getY());
+            reverse ? p.setX(p.getX() - 1) : p.setX(p.getX() + 1);
             break;
         case OUEST:
-            p = reverse ? Position(p.getX() + 1, p.getY()) : Position(p.getX() - 1, p.getY());
+            reverse ? p.setX(p.getX() + 1) : p.setX(p.getX() - 1);
             break;
     }
-    std::cout << "Après mapPosition : " << p.getX() << ", " << p.getY() << std::endl;
 }
 
 
@@ -96,25 +91,6 @@ OperateurDeplacement& OperateurDeplacement::operator-=(int n) {
         --(*this);
     }
     return *this;
-}
-
-bool OperateurDeplacement::operationIsValid(const Plateau& plateau) const {
-    std::vector<Position> newPositions;
-    for (const Position &p : source.getPositions()) {
-        Position newPosition = p;
-        try{
-            mapPosition(newPosition);
-        } catch (std::exception &e) {
-            return false;
-        }
-        newPositions.push_back(newPosition);
-    }
-    for (const Position &pos : newPositions) {
-        if (!plateau.isPositionValid(pos) || (!plateau.isPositionEmpty(pos) && this->isNotInPiece(pos))){
-            return false;
-        }
-    }
-    return true;
 }
 
 void OperateurDeplacement::addHistory(const Position &position) {

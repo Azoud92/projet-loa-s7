@@ -64,10 +64,13 @@ class OperateurSymetrie : public PieceOperateur {
 
         OperateurSymetrie& operator++();
 
-        bool operationIsValid(const Plateau& plateau) const override;
-
         void addHistory(const Position &position) override;
         Position getLatestPosition() override;
+
+        virtual void affiche() const override{ 
+            std::cout << "OperateurSymetrie : " << "Position : " << position << " Sens : " << sens << std::endl;
+            source.affiche();
+        };
 };
 
 #endif // OPERATEUR_SYMETRIE_HPP

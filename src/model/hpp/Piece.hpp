@@ -52,6 +52,8 @@ class Piece {
 
         virtual void addHistory(const Position &position) = 0;
         virtual Position getLatestPosition() = 0;
+
+        virtual void affiche() const = 0;
 };
 
 #endif // PIECE_HPP
