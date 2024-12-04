@@ -3,41 +3,49 @@
 OperateurRotation::OperateurRotation(Piece &source, const Position &position, OrientationRotation sens)
     : PieceOperateur{source, position}, sens{sens} {}
 
-void OperateurRotation::accept(const PieceOperateur &v) {
-    v.visit(*this);
+void OperateurRotation::accept(const PieceOperateur &v, bool reverse) {
+    v.visit(*this, reverse);
 }
 
-void OperateurRotation::visit(OperateurRotation &x) const {
-    mapPosition(x.position);
-    x.source.accept(*this);
+void OperateurRotation::visit(OperateurRotation &x, bool reverse) const {
+    mapPosition(x.position, reverse);
+    x.source.accept(*this, reverse);
 }
 
-void OperateurRotation::visit(OperateurDeplacement &x) const {
-    mapPosition(x.position);
+void OperateurRotation::visit(OperateurDeplacement &x, bool reverse) const {
+    mapPosition(x.position, reverse);
     if (sens == HORAIRE) {
-        ++x;
+        reverse ? --x : ++x;
     } else if (sens == ANTI_HORAIRE) {
-        --x;
+         reverse ? ++x :--x;
     }
-    x.source.accept(*this);
+    x.source.accept(*this, reverse);
 }
 
-void OperateurRotation::visit(OperateurSymetrie &x) const {
-    mapPosition(x.position);
+void OperateurRotation::visit(OperateurSymetrie &x, bool reverse) const {
+    mapPosition(x.position, reverse);
     ++x;
-    x.source.accept(*this);
+    x.source.accept(*this, reverse);
 }
 
-void OperateurRotation::mapPosition(Position &p) const {
+void OperateurRotation::mapPosition(Position &p, bool reverse) const {
     int x = p.getX() - position.getX();
     int y = p.getY() - position.getY();
     
     switch (sens) {
         case HORAIRE:
-            p = Position(position.getX() - y, position.getY() + x);
+            if (reverse) {
+                p = Position(position.getX() + y, position.getY() - x);
+            } else {
+                p = Position(position.getX() - y, position.getY() + x);
+            }
             break;
         case ANTI_HORAIRE:
-            p = Position(position.getX() + y, position.getY() - x);
+            if (reverse) {
+                p = Position(position.getX() - y, position.getY() + x);
+            } else {
+                p = Position(position.getX() + y, position.getY() - x);
+            }
             break;
     }
 }
@@ -58,9 +66,10 @@ OperateurRotation& OperateurRotation::operator++() {
     return *this;
 }
 
+
 bool OperateurRotation::operationIsValid(const Plateau& plateau) const {
     std::vector<Position> newPositions;
-    for (const auto &p : source.getPositions()) {
+    for (const Position &p : source.getPositions()) {
         Position newPosition = p;
         try{
             mapPosition(newPosition);
@@ -69,10 +78,18 @@ bool OperateurRotation::operationIsValid(const Plateau& plateau) const {
         }
         newPositions.push_back(newPosition);
     }
-    for (const auto &pos : newPositions) {
+    for (const Position &pos : newPositions) {
         if (!plateau.isPositionValid(pos) || (!plateau.isPositionEmpty(pos) && this->isNotInPiece(pos))){
             return false;
         }
     }
     return true;
+}
+
+void OperateurRotation::addHistory(const Position &position) {
+    this->source.addHistory(position);
+}
+
+Position OperateurRotation::getLatestPosition() {
+    return this->source.getLatestPosition();
 }

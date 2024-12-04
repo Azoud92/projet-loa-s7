@@ -52,20 +52,20 @@ int main() {
 start_game:
     std::set<Position> validPositions = creerPositionsValides(8, 8);
     Piece* piece = new PieceConcrete({ Position(0, 0), Position(1, 0), Position(2, 0), Position(1, 1), Position(1, 2), Position(2, 2), Position(3, 2) });
-    PieceOperateur* operateur = new OperateurDeplacement(*piece, Position(0, 0), SUD);
-    PieceOperateur* operateur2 = new OperateurDeplacement(*operateur, Position(2, 0), EST);
-    PieceOperateur* operateur3 = new OperateurRotation(*operateur2, Position(1, 0), HORAIRE);
-    PieceOperateur* operateur4 = new OperateurSymetrie(*operateur3, Position(3, 2), HORIZONTALE);
-    PieceOperateur* operateur5 = new OperateurSymetrie(*operateur4, Position(1, 2), VERTICALE);
-    PieceOperateur* operateur6 = new OperateurRotation(*operateur5, Position(1, 1), ANTI_HORAIRE);
+    OperateurDeplacement* operateur = new OperateurDeplacement(*piece, Position(0, 0), SUD);
+    OperateurDeplacement* operateur2 = new OperateurDeplacement(*operateur, Position(2, 0), EST);
+    OperateurRotation* operateur3 = new OperateurRotation(*operateur2, Position(1, 0), HORAIRE);
+    OperateurSymetrie* operateur4 = new OperateurSymetrie(*operateur3, Position(3, 2), HORIZONTALE);
+    OperateurSymetrie* operateur5 = new OperateurSymetrie(*operateur4, Position(1, 2), VERTICALE);
+    OperateurRotation* operateur6 = new OperateurRotation(*operateur5, Position(1, 1), ANTI_HORAIRE);
 
     Piece* piece2 = new PieceConcrete({ Position(5,5), Position(6,5), Position(7,5), Position(6,6) });
-    PieceOperateur* operateur7 = new OperateurDeplacement(*piece2, Position(5,5), EST);
-    PieceOperateur* operateur8 = new OperateurDeplacement(*operateur7, Position(7,5), SUD);
-    PieceOperateur* operateur9 = new OperateurRotation(*operateur8, Position(6,5), HORAIRE);
+    OperateurDeplacement* operateur7 = new OperateurDeplacement(*piece2, Position(5,5), EST);
+    OperateurDeplacement* operateur8 = new OperateurDeplacement(*operateur7, Position(7,5), SUD);
+    OperateurRotation* operateur9 = new OperateurRotation(*operateur8, Position(6,5), HORAIRE);
     
     Piece* piece1 = new PieceConcrete({ Position(0, 4)});
-    PieceOperateur* op3 = new OperateurDeplacement(*piece1, Position(0,4), EST);
+    OperateurDeplacement* op3 = new OperateurDeplacement(*piece1, Position(0,4), EST);
 
     std::map<Piece*, std::set<Position>> zonesArrivees{ { operateur6, { Position(5,0), Position(6,0), Position(7,0), Position(5,1), Position(4,2), Position(5,2), Position(6,2) } }, 
                                             { operateur9, { Position(0,6), Position(1,6), Position(2,6), Position(1,7) } },

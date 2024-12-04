@@ -7,21 +7,26 @@ const std::vector<Position>& PieceConcrete::getPositions() const {
     return positions;
 }
 
-void PieceConcrete::trigger(const Position &position, Piece &origin) {
-    for (auto &pos : positions) {
-        if (pos == position) {
-            if (auto* operateur = dynamic_cast<PieceOperateur*>(&origin)) {
-                operateur->visit(*this);
-            }
-            break;
-        }
-    }
-}
+void PieceConcrete::trigger(const Position &position, Piece &origin, bool reverse) {}
 
-void PieceConcrete::accept(const PieceOperateur &v) {
-    v.visit(*this);
+void PieceConcrete::accept(const PieceOperateur &v, bool reverse) {
+    std::cout << "PieceConcrete::accept" << std::endl;
+    v.visit(*this, reverse);
 }
 
 PieceOperateur* PieceConcrete::getOperateur(const Position& position) const {
     return nullptr;
+}
+
+void PieceConcrete::addHistory(const Position &position) {
+    history.push(position);
+}
+
+Position PieceConcrete::getLatestPosition() {
+    if (history.empty()) {
+        throw std::runtime_error("Pas de position précédente");
+    }
+    Position pos = history.top();
+    history.pop();
+    return pos;
 }

@@ -2,6 +2,7 @@
 #define PIECE_HPP
 
 #include <vector>
+#include <stack>
 #include "Position.hpp"
 
 class PieceOperateur;
@@ -20,7 +21,7 @@ class Piece {
          * @param position Position à partir de laquelle l'action est lancée
          * @param origin Pièce à l'origine de l'action
          */
-        virtual void trigger(const Position &position, Piece &origin) = 0;
+        virtual void trigger(const Position &position, Piece &origin, bool reverse = false) = 0;
 
         /**
          * @brief Déclenche une action sur la pièce
@@ -29,7 +30,7 @@ class Piece {
          * 
          * @param position Position de la pièce
          */
-        void trigger(const Position &position);
+        void trigger(const Position &position, bool reverse = false);
 
         /**
          * @brief Renvoie les positions de la pièce
@@ -45,9 +46,12 @@ class Piece {
          * 
          * @param v L'opérateur de transformation à accepter
          */
-        virtual void accept(const PieceOperateur &v) = 0;
+        virtual void accept(const PieceOperateur &v, bool reverse = false) = 0;
 
         virtual PieceOperateur* getOperateur(const Position& position) const = 0;
+
+        virtual void addHistory(const Position &position) = 0;
+        virtual Position getLatestPosition() = 0;
 };
 
 #endif // PIECE_HPP

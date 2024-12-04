@@ -10,22 +10,34 @@ void Controleur::gererEvenements(sf::RenderWindow& window) {
             (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape)) {
             window.close();
         }
+        if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::R) {
+            plateau.undo();
+            vue.mettreAJour();
+            ui.mettreAJour();
+            window.clear();
+            vue.dessiner(window);
+            ui.dessiner(window);
+            window.display();
+            return;
+        }
         if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
             sf::Vector2i mousePos = sf::Mouse::getPosition(window);
             sf::Vector2f worldPos = window.mapPixelToCoords(mousePos);
 
             for (const auto& piece : plateau.getPieces()) {
-                for (const auto& pos : piece->getPositions()) {
+                for (const Position& pos : piece->getPositions()) {
                     int TILE_SIZE = vue.getTileSize();
                     sf::FloatRect pieceBounds(pos.getX() * TILE_SIZE + vue.getMarginLeft(), pos.getY() * TILE_SIZE + vue.getMarginTop(), TILE_SIZE, TILE_SIZE);
                     if (pieceBounds.contains(worldPos)) {
-                        auto* op = plateau.getOperateurAtPosition(pos);
+                        PieceOperateur* op = plateau.getOperateurAtPosition(pos);
                         if (op == nullptr) {
                             return;
                         }
                         if (op->getPosition() == pos) {
                             if(op->operationIsValid(plateau)){
                                 op->trigger(pos, *piece);
+                                plateau.addHistory(piece);
+                                op->addHistory(pos);
                                 plateau.incrementNbMouvements();
                             }
                         }

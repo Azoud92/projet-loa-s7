@@ -11,16 +11,17 @@ Plateau::Plateau(const std::set<Position>& validPositions,
     nbMouvements{0},
     nbMouvementsMax{nbMouvementsMax} {
         // On vérifie que les positions des pièces et zones d'arrivée sont valides
-        for (const auto& piece : pieces) {
-            for (const auto& position : piece->getPositions()) {
+        for (const Piece*  piece : pieces) {
+            const std::vector<Position>& piecePositions = piece->getPositions();
+            for (const Position& position : piecePositions) {
                 if (!isPositionValid(position)) {
                     throw std::invalid_argument("Position de pièce non valide");
                 }
             }
         }
-        for (const auto& pair : zonesArrivees) {
-            const auto& positions = pair.second;
-            for (const auto& position : positions) {
+        for (const std::pair<Piece* const, std::set<Position>>& pair : zonesArrivees) {
+            const std::set<Position>& positions = pair.second;
+            for (const Position& position : positions) {
                 if (!isPositionValid(position)) {
                     throw std::invalid_argument("Position de zone d'arrivée non valide");
                 }
@@ -33,8 +34,9 @@ bool Plateau::isPositionValid(const Position &position) const {
 }
 
 bool Plateau::isPositionEmpty(const Position &position) const {
-    for (const auto& piece : pieces) {
-        for (const auto& piecePosition : piece->getPositions()) {
+    for (const Piece* piece : pieces) {
+        const std::vector<Position>& piecePositions = piece->getPositions();
+        for (const Position& piecePosition : piecePositions) {
             if (piecePosition == position) {
                 return false;
             }
@@ -44,12 +46,13 @@ bool Plateau::isPositionEmpty(const Position &position) const {
 }
 
 bool Plateau::isLevelCompleted() const {
-    for (const auto& pair : zonesArrivees) {
-        const auto& piece = pair.first;
-        const auto& positions = pair.second;
-        for (const auto& position : positions) {
+    for (const std::pair<Piece* const, std::set<Position>>& pair : zonesArrivees) {
+        const Piece* piece = pair.first;
+        const std::set<Position>& positions = pair.second;
+        for (const Position& position : positions) {
             bool found = false;
-            for (const auto& piecePosition : piece->getPositions()) {
+            const std::vector<Position>& piecePositions = piece->getPositions();
+            for (const Position& piecePosition : piecePositions) {
                 if (piecePosition == position) {
                     found = true;
                     break;
@@ -80,8 +83,8 @@ const std::vector<Piece*>& Plateau::getPieces() const {
 }
 
 PieceOperateur* Plateau::getOperateurAtPosition(const Position& position) const {
-    for (const auto& piece : pieces) {
-        auto* op = piece->getOperateur(position);
+    for (Piece* piece : pieces) {
+        PieceOperateur* op = piece->getOperateur(position);
         if (op != nullptr) {
             return op;
         }
@@ -90,8 +93,8 @@ PieceOperateur* Plateau::getOperateurAtPosition(const Position& position) const 
 }
 
 bool Plateau::isInArrivalZone(const Position& position) const {
-    for (const auto& pair : zonesArrivees) {
-        const auto& positions = pair.second;
+    for (const std::pair<Piece* const, std::set<Position>>& pair : zonesArrivees) {
+        const std::set<Position>& positions = pair.second;
         if (positions.find(position) != positions.end()) {
             return true;
         }
@@ -110,3 +113,19 @@ void Plateau::incrementNbMouvements() {
 bool Plateau::maxMouvementsReached() const {
     return nbMouvements >= nbMouvementsMax;
 }
+
+void Plateau::undo() {
+    if (history.empty()) {
+        return;
+    }
+    Piece* piece = history.top();
+    piece->trigger(piece->getLatestPosition(), true);
+    history.pop();
+    nbMouvements--;
+}
+
+
+void Plateau::addHistory(Piece* piece) {
+    history.push(piece);
+}
+

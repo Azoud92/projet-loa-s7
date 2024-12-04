@@ -9,32 +9,34 @@ const std::vector<Position>& PieceOperateur::getPositions() const {
     return source.getPositions();
 }
 
-void PieceOperateur::trigger(const Position &relativePos, Piece &origin) {
+void PieceOperateur::trigger(const Position &relativePos, Piece &origin, bool reverse) {
     if (relativePos == position) {
-        origin.accept(*this);
+        origin.accept(*this, reverse);
         setPosition(relativePos);
     } else {
-        source.trigger(relativePos, origin);
+        source.trigger(relativePos, origin, reverse);
     }
 }
 
-void PieceOperateur::visit(PieceConcrete &p) const {
-    for (Position &x : p.positions) mapPosition(x);
+void PieceOperateur::visit(PieceConcrete &p, bool reverse) const {
+    for (Position &x : p.positions) mapPosition(x, reverse);
+    for (const Position &x : p.getPositions()) std::cout << x << std::endl;
 }
 
-void PieceOperateur::visit(OperateurDeplacement &o) const {
-    mapPosition(o.position);
-    o.source.accept(*this);
+void PieceOperateur::visit(OperateurDeplacement &o, bool reverse) const {
+    mapPosition(o.position, reverse);
+    o.source.accept(*this, reverse);
+    for (const Position &x : o.source.getPositions()) std::cout << x << std::endl;
 }
 
-void PieceOperateur::visit(OperateurRotation &o) const {
-    mapPosition(o.position);
-    o.source.accept(*this);
+void PieceOperateur::visit(OperateurRotation &o, bool reverse) const {
+    mapPosition(o.position, reverse);
+    o.source.accept(*this, reverse);
 }
 
-void PieceOperateur::visit(OperateurSymetrie &o) const {
-    mapPosition(o.position);
-    o.source.accept(*this);
+void PieceOperateur::visit(OperateurSymetrie &o, bool reverse) const {
+    mapPosition(o.position, reverse);
+    o.source.accept(*this, reverse);
 }
 
 Position PieceOperateur::getPosition() const {
@@ -53,11 +55,24 @@ PieceOperateur* PieceOperateur::getOperateur(const Position& position) const {
 }
 
 bool PieceOperateur::isNotInPiece(const Position &position) const {
-    const auto& positions = source.getPositions();
-    for(const auto& pos : positions) {
+    const std::vector<Position>& positions = source.getPositions();
+    for(const Position& pos : positions) {
         if (pos == position) {
             return false;
         }
     }
     return true;
+}
+
+void PieceOperateur::addHistory(const Position &position) {
+    history.push(position);
+}
+
+Position PieceOperateur::getLatestPosition() {
+    if (history.empty()) {
+        throw std::runtime_error("Pas de position précédente");
+    }
+    Position pos = history.top();
+    history.pop();
+    return pos;
 }

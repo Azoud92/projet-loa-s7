@@ -18,7 +18,7 @@ Vue::Vue(Plateau& plateau, float width, float height) : plateau(plateau), width(
     );
 
     int minX = INT_MAX, minY = INT_MAX, maxX = INT_MIN, maxY = INT_MIN;
-    for (const auto& pos : plateau.getValidPositions()) {
+    for (const Position& pos : plateau.getValidPositions()) {
         if (pos.getX() < minX) minX = pos.getX();
         if (pos.getY() < minY) minY = pos.getY();
         if (pos.getX() > maxX) maxX = pos.getX();
@@ -37,7 +37,7 @@ Vue::Vue(Plateau& plateau, float width, float height) : plateau(plateau), width(
     }
 
     // On crée les cases du plateau
-    for (const auto& pos : plateau.getValidPositions()) {
+    for (const Position& pos : plateau.getValidPositions()) {
         int x = MARGIN_LEFT + (pos.getX() - minX) * TILE_SIZE;
         int y = MARGIN_TOP + (pos.getY() - minY) * TILE_SIZE;
 
@@ -78,7 +78,7 @@ Vue::Vue(Plateau& plateau, float width, float height) : plateau(plateau), width(
 
     // On crée les formes des pièces
     for (const auto& piece : plateau.getPieces()) {
-        for (const auto& pos : piece->getPositions()) {
+        for (const Position& pos : piece->getPositions()) {
             int x = MARGIN_LEFT + (pos.getX() - minX) * TILE_SIZE;
             int y = MARGIN_TOP + (pos.getY() - minY) * TILE_SIZE;
 
@@ -87,7 +87,8 @@ Vue::Vue(Plateau& plateau, float width, float height) : plateau(plateau), width(
             pieceShape.setTexture(&texture_rouge);
             piecesShapes.push_back(pieceShape);
 
-            if (auto* operateur = plateau.getOperateurAtPosition(pos)) {
+            PieceOperateur* operateur = plateau.getOperateurAtPosition(pos);
+            if (operateur != nullptr) {
                 if (pos == operateur->getPosition()) {
                     if (auto* operateurDeplacement = dynamic_cast<OperateurDeplacement*>(operateur)) {
                         sf::Sprite deplacementSprite;

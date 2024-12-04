@@ -3,6 +3,7 @@
 
 #include <set>
 #include <map>
+#include <stack>
 #include "Position.hpp"
 #include "PieceOperateur.hpp"
 
@@ -19,6 +20,7 @@ class Plateau final {
         std::vector<Piece*> pieces; // Les pièces placées sur le plateau
         int nbMouvements; // Le nombre de mouvements effectués
         const int nbMouvementsMax; // Le nombre de mouvements maximum autorisés
+        std::stack<Piece*> history;
     public:
         /**
          * @brief Constructeur de Plateau
@@ -92,6 +94,10 @@ class Plateau final {
         void incrementNbMouvements();
 
         bool maxMouvementsReached() const;
+
+        void undo();
+
+        void addHistory(Piece* piece);
 };
 
 #endif // PLATEAU_HPP

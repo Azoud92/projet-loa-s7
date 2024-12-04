@@ -38,21 +38,21 @@ class OperateurDeplacement : public PieceOperateur {
          * 
          * @param v L'opérateur de transformation à accepter
          */
-        virtual void accept(const PieceOperateur &v);
+        virtual void accept(const PieceOperateur &v, bool reverse = false);
 
         /**
          * @brief Visite une pièce concrète pour appliquer la transformation de déplacement.
          * 
          * @param x La pièce à visiter et à transformer
          */
-        virtual void visit(OperateurDeplacement &x) const;
-        virtual void visit(OperateurRotation &x) const;
-        virtual void visit(OperateurSymetrie &x) const;
+        virtual void visit(OperateurDeplacement &x, bool reverse = false) const;
+        virtual void visit(OperateurRotation &x, bool reverse = false) const;
+        virtual void visit(OperateurSymetrie &x, bool reverse = false) const;
 
         /**
          * @brief Transforme une position en appliquant le déplacement dans le sens courant (selon l'enum).
          */
-        virtual void mapPosition(Position &p) const;
+        virtual void mapPosition(Position &p, bool reverse = false) const;
 
         /**
          * @brief Renvoie l'orientation du déplacement
@@ -64,8 +64,12 @@ class OperateurDeplacement : public PieceOperateur {
         OperateurDeplacement& operator++();
         OperateurDeplacement& operator--();
         OperateurDeplacement& operator+=(int n);
+        OperateurDeplacement& operator-=(int n);
 
         bool operationIsValid(const Plateau& plateau) const override;
+
+        void addHistory(const Position &position) override;
+        Position getLatestPosition() override;
 };
 
 #endif // OPERATEUR_DEPLACEMENT_HPP

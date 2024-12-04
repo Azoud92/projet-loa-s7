@@ -38,23 +38,23 @@ class OperateurRotation : public PieceOperateur {
          * 
          * @param v L'opérateur de transformation à accepter
          */
-        virtual void accept(const PieceOperateur &v);
+        virtual void accept(const PieceOperateur &v, bool reverse = false);
 
         /**
          * @brief Visite une pièce concrète pour appliquer la transformation de rotation.
          * 
          * @param x La pièce à visiter et à transformer
          */
-        virtual void visit(OperateurRotation &x) const;
-        virtual void visit(OperateurDeplacement &x) const;
-        virtual void visit(OperateurSymetrie &x) const;
+        virtual void visit(OperateurRotation &x, bool reverse = false) const;
+        virtual void visit(OperateurDeplacement &x, bool reverse = false) const;
+        virtual void visit(OperateurSymetrie &x, bool reverse = false) const;
 
         /**
          * @brief Transforme une position en appliquant la rotation dans le sens courant (selon l'enum).
          * 
          * @param p Position à transformer
          */
-        virtual void mapPosition(Position &p) const;
+        virtual void mapPosition(Position &p, bool reverse = false) const;
 
         /**
          * @brief Renvoie l'orientation de la rotation
@@ -65,6 +65,9 @@ class OperateurRotation : public PieceOperateur {
         OperateurRotation& operator++();
         
         bool operationIsValid(const Plateau& plateau) const override;
+
+        void addHistory(const Position &position) override;
+        Position getLatestPosition() override;
 };
 
 #endif // OPERATEUR_ROTATION_HPP

@@ -14,6 +14,7 @@ class PieceConcrete : public Piece {
     private:
         std::vector<Position> positions; ///< Les positions composant la pièce
         friend class PieceOperateur; ///< Pour permettre à l'opérateur de transformation d'accéder aux positions sans exposer publiquement les positions
+        std::stack<Position> history;
     public:
         /**
          * @brief Constructeur de la classe PieceConcrete
@@ -34,7 +35,7 @@ class PieceConcrete : public Piece {
          * @param position Position à partir de laquelle l'action est lancée
          * @param origin Pièce à l'origine de l'action
          */
-        void trigger(const Position &position, Piece &origin);
+        void trigger(const Position &position, Piece &origin, bool reverse = false);
 
         /**
          * @brief Accepte un opérateur de transformation.
@@ -44,9 +45,12 @@ class PieceConcrete : public Piece {
          * 
          * @param v L'opérateur de transformation à accepter
          */
-        void accept(const PieceOperateur &v);
+        void accept(const PieceOperateur &v, bool reverse = false);
 
         PieceOperateur* getOperateur(const Position& position) const override;
+
+        void addHistory(const Position &position) override;
+        Position getLatestPosition() override;
 };
 
 #endif // PIECE_CONCRETE_HPP
