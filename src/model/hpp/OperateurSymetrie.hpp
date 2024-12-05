@@ -67,6 +67,8 @@ class OperateurSymetrie : public PieceOperateur {
         void addHistory(const Position &position) override;
         Position getLatestPosition() override;
 
+        static OrientationSymetrie stringToOrientationSymetrie(const std::string &orientation);
+
         virtual void affiche() const override{ 
             std::cout << "OperateurSymetrie : " << "Position : " << position << " Sens : " << sens << std::endl;
             source.affiche();

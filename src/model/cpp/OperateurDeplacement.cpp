@@ -1,4 +1,5 @@
 #include "../hpp/OperateurDeplacement.hpp"
+#include "../hpp/PieceOperateur.hpp"
 
 OperateurDeplacement::OperateurDeplacement(Piece &source, const Position &position, OrientationDeplacement sens): PieceOperateur{source, position}, sens{sens} {}
 
@@ -99,4 +100,18 @@ void OperateurDeplacement::addHistory(const Position &position) {
 
 Position OperateurDeplacement::getLatestPosition() {
     return this->source.getLatestPosition();
+}
+
+OrientationDeplacement OperateurDeplacement::stringToOrientationDeplacement(const std::string &orientation) {
+    if (orientation == "NORD") {
+        return NORD;
+    } else if (orientation == "SUD") {
+        return SUD;
+    } else if (orientation == "EST") {
+        return EST;
+    } else if (orientation == "OUEST") {
+        return OUEST;
+    } else {
+        throw std::invalid_argument("Orientation de déplacement invalide");
+    }
 }

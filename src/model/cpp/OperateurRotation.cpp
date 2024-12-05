@@ -1,4 +1,5 @@
 #include "../hpp/OperateurRotation.hpp"
+#include "../hpp/PieceOperateur.hpp"
 
 OperateurRotation::OperateurRotation(Piece &source, const Position &position, OrientationRotation sens)
     : PieceOperateur{source, position}, sens{sens} {}
@@ -77,4 +78,14 @@ void OperateurRotation::addHistory(const Position &position) {
 
 Position OperateurRotation::getLatestPosition() {
     return this->source.getLatestPosition();
+}
+
+OrientationRotation OperateurRotation::stringToOrientationRotation(const std::string &orientation) {
+    if (orientation == "HORAIRE") {
+        return HORAIRE;
+    } else if (orientation == "ANTI_HORAIRE") {
+        return ANTI_HORAIRE;
+    } else {
+        throw std::invalid_argument("Orientation de rotation invalide");
+    }
 }

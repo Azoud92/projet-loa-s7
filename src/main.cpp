@@ -18,11 +18,10 @@ std::set<Position> creerPositionsValides(int x, int y) {
 }
 
 int main() {
+    std::cout << "avant window" << std::endl;
     sf::RenderWindow window(sf::VideoMode(800, 800), "Piece Out");
     window.setPosition(sf::Vector2i(100, 100));
-
     Menu menu(window.getSize().x, window.getSize().y);
-
     while (window.isOpen()) {
         sf::Event event;
         while (window.pollEvent(event)) {
@@ -50,6 +49,7 @@ int main() {
     }
 
 start_game:
+    /*
     std::set<Position> validPositions = creerPositionsValides(8, 8);
     Piece* piece = new PieceConcrete({ Position(0, 0), Position(1, 0), Position(2, 0), Position(1, 1), Position(1, 2), Position(2, 2), Position(3, 2) });
     OperateurDeplacement* operateur = new OperateurDeplacement(*piece, Position(0, 0), SUD);
@@ -72,18 +72,18 @@ start_game:
                                             { op3, { Position(3,4) } } };
     
     std::vector<Piece*> pieces{ operateur6, operateur9, op3 };
-    Plateau plateau(validPositions, zonesArrivees, pieces, 25);
+    Plateau plateau(validPositions, zonesArrivees, pieces, 25);*/
+
+    Plateau plateau = Plateau::chargerDepuisJson("src/levels/testSimple.json");
     Vue vue(plateau, window.getSize().x, window.getSize().y);
     UI ui(plateau);
     Controleur controleur(plateau, vue, ui);
-
     vue.mettreAJour();
     ui.mettreAJour();
     window.clear();
     vue.dessiner(window);
     ui.dessiner(window);
     window.display();
-
     while (window.isOpen()) {
         controleur.gererEvenements(window);
 

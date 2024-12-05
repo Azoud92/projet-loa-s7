@@ -1,4 +1,5 @@
 #include "../hpp/OperateurSymetrie.hpp"
+#include "../hpp/PieceOperateur.hpp"
 
 OperateurSymetrie::OperateurSymetrie(Piece &source, const Position &position, OrientationSymetrie sens)
     : PieceOperateur{source, position}, sens{sens} {}
@@ -85,4 +86,14 @@ void OperateurSymetrie::addHistory(const Position &position) {
 
 Position OperateurSymetrie::getLatestPosition() {
     return this->source.getLatestPosition();
+}
+
+OrientationSymetrie OperateurSymetrie::stringToOrientationSymetrie(const std::string &orientation) {
+    if (orientation == "HORIZONTALE") {
+        return HORIZONTALE;
+    } else if (orientation == "VERTICALE") {
+        return VERTICALE;
+    } else {
+        throw std::invalid_argument("Orientation de symétrie invalide");
+    }
 }

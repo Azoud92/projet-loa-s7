@@ -1,5 +1,9 @@
 #include "../hpp/Plateau.hpp"
-#include "../hpp/PieceOperateur.hpp"
+#include <fstream>
+#include "../../utils/json.hpp"
+
+using json = nlohmann::json;
+
 
 Plateau::Plateau(const std::set<Position>& validPositions,
                  const std::map<Piece*, std::set<Position>>& zonesArrivees,
@@ -154,4 +158,60 @@ bool Plateau::isPositionOccupiedByPiece(const Position& pos, const Piece* curren
         }
     }
     return false;
+}
+
+Plateau Plateau::chargerDepuisJson(const std::string& fichierNiveau) {
+    std::ifstream fichier(fichierNiveau);
+    if (!fichier.is_open()) {
+        throw std::runtime_error("Impossible d'ouvrir le fichier de niveau");
+    }
+
+    json niveauJson;
+    fichier >> niveauJson;
+
+    std::set<Position> positionsValides;
+    for (const auto& pos : niveauJson["positionsValides"]) {
+        positionsValides.insert(Position(pos["x"], pos["y"]));
+    }
+
+    std::map<Piece*, std::set<Position>> zonesArrivees;
+    std::vector<Piece*> pieces;
+
+    for (const auto& pieceJson : niveauJson["pieces"]) {
+        std::vector<Position> positions;
+        for (const auto& pos : pieceJson["positions"]) {
+            positions.push_back(Position(pos["x"], pos["y"]));
+        }
+
+        Piece* piece = new PieceConcrete(positions);
+
+        if (pieceJson.contains("operateurs")) {
+            for (const auto& operateurJson : pieceJson["operateurs"]) {
+                Position position(operateurJson["position"]["x"], operateurJson["position"]["y"]);
+                std::string type = operateurJson["type"];
+                if (type == "deplacement") {
+                    OrientationDeplacement sens = OperateurDeplacement::stringToOrientationDeplacement(operateurJson["sens"]);
+                    piece = new OperateurDeplacement(*piece, position, sens);
+                } else if (type == "rotation") {
+                    OrientationRotation sens = OperateurRotation::stringToOrientationRotation(operateurJson["sens"]);
+                    piece = new OperateurRotation(*piece, position, sens);
+                } else if (type == "symetrie") {
+                    OrientationSymetrie sens = OperateurSymetrie::stringToOrientationSymetrie(operateurJson["sens"]);
+                    piece = new OperateurSymetrie(*piece, position, sens);
+                }
+            }
+        }
+
+        pieces.push_back(piece);
+
+        if (pieceJson.contains("zonesArrivees")) {
+            std::set<Position> zones;
+            for (const auto& zone : pieceJson["zonesArrivees"]) {
+                zones.insert(Position(zone["x"], zone["y"]));
+            }
+            zonesArrivees[piece] = zones;
+        }
+    }
+
+    return Plateau(positionsValides, zonesArrivees, pieces, niveauJson["nbMouvementsMax"]);
 }

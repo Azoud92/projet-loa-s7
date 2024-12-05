@@ -6,6 +6,9 @@
 #include <stack>
 #include "Position.hpp"
 #include "PieceOperateur.hpp"
+#include "OperateurDeplacement.hpp"
+#include "OperateurRotation.hpp"
+#include "OperateurSymetrie.hpp"
 
 class Piece;
 
@@ -102,6 +105,8 @@ class Plateau final {
         void verify();
 
         bool isPositionOccupiedByPiece(const Position& pos, const Piece* currentPiece) const;
+
+        static Plateau chargerDepuisJson(const std::string& fichierNiveau);
 };
 
 #endif // PLATEAU_HPP
