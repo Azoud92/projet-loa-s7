@@ -74,7 +74,7 @@ start_game:
     std::vector<Piece*> pieces{ operateur6, operateur9, op3 };
     Plateau plateau(validPositions, zonesArrivees, pieces, 25);*/
 
-    Plateau plateau = Plateau::chargerDepuisJson("src/levels/testSimple.json");
+    Plateau plateau = Plateau::chargerDepuisJson("src/levels/level1.json");
     Vue vue(plateau, window.getSize().x, window.getSize().y);
     UI ui(plateau);
     Controleur controleur(plateau, vue, ui);

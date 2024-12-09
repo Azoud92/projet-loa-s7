@@ -55,7 +55,7 @@ $(BUILD_DIR)/UI.o : $(VIEW_DIR)/$(CPP_DIR)/UI.cpp $(VIEW_DIR)/$(HPP_DIR)/UI.hpp
 $(BUILD_DIR)/Menu.o : $(VIEW_DIR)/$(CPP_DIR)/Menu.cpp $(VIEW_DIR)/$(HPP_DIR)/Menu.hpp
 	$(CCO)
 
-$(BUILD_DIR)/Main.o : $(SRC_DIR)/main.cpp
+$(BUILD_DIR)/Main.o : $(SRC_DIR)/Main.cpp
 	$(CCO)
 
 clean :

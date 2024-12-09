@@ -1,0 +1,57 @@
+{
+    "positionsValides": [
+        {"x": 0, "y": 0}, {"x": 0, "y": 1}, {"x": 0, "y": 2}, {"x": 0, "y": 3}, {"x": 0, "y": 4},
+        {"x": 1, "y": 0}, {"x": 1, "y": 1}, {"x": 1, "y": 2}, {"x": 1, "y": 3}, {"x": 1, "y": 4}, {"x": 1, "y": 5},
+        {"x": 2, "y": 0}, {"x": 2, "y": 1}, {"x": 2, "y": 2}, {"x": 2, "y": 3}, {"x": 2, "y": 4}, {"x": 2, "y": 5},
+        {"x": 3, "y": 0}, {"x": 3, "y": 1}, {"x": 3, "y": 2}, {"x": 3, "y": 3}, {"x": 3, "y": 4}, {"x": 3, "y": 5},
+        {"x": 4, "y": 0}, {"x": 4, "y": 1}, {"x": 4, "y": 2}, {"x": 4, "y": 3}, {"x": 4, "y": 4}
+    ],
+    "pieces": [
+        {
+            "positions": [
+                {"x": 1, "y": 3}, {"x": 2, "y": 3}, {"x": 3, "y": 3}, {"x": 2, "y": 4}
+            ],
+            "operateurs": [
+                {"type": "deplacement", "position": {"x": 1, "y": 3}, "sens": "OUEST"},
+                {"type": "rotation", "position": {"x": 2, "y": 3}, "sens": "ANTI_HORAIRE"},
+                {"type": "deplacement", "position": {"x": 3, "y": 3}, "sens": "EST"}
+            ],
+            "zonesArrivees": [
+                {"x": 1, "y": 1}, {"x": 0, "y": 2}, {"x": 1, "y": 2}, {"x": 2, "y": 2}
+            ]
+        },
+        {
+            "positions": [
+                {"x": 0, "y": 4}, {"x": 1, "y": 4}, {"x": 1, "y": 5}, {"x": 2, "y": 5}
+            ],
+            "operateurs": [
+                {"type": "deplacement", "position": {"x": 1, "y": 4}, "sens": "NORD"},
+                {"type": "deplacement", "position": {"x": 1, "y": 5}, "sens": "SUD"}
+            ],
+            "zonesArrivees": []
+        },
+        {
+            "positions": [
+                {"x": 2, "y": 1}, {"x": 3, "y": 1}, {"x": 4, "y": 1}, {"x": 4, "y": 2}
+            ],
+            "operateurs": [
+                {"type": "deplacement", "position": {"x": 2, "y": 1}, "sens": "OUEST"},
+                {"type": "rotation", "position": {"x": 3, "y": 1}, "sens": "HORAIRE"},
+                {"type": "deplacement", "position": {"x": 4, "y": 1}, "sens": "EST"}
+            ],
+            "zonesArrivees": []
+        },
+        {
+            "positions": [
+                {"x": 0, "y": 0}, {"x": 1, "y": 0}, {"x": 2, "y": 0}, {"x": 0, "y": 1}
+            ],
+            "operateurs": [
+                {"type": "deplacement", "position": {"x": 0, "y": 0}, "sens": "OUEST"},
+                {"type": "symetrie", "position": {"x": 1, "y": 0}, "sens": "VERTICALE"},
+                {"type": "deplacement", "position": {"x": 2, "y": 0}, "sens": "EST"}
+            ],
+            "zonesArrivees": []
+        }
+    ],
+    "nbMouvementsMax": 20
+}
