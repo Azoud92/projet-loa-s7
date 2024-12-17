@@ -1,6 +1,6 @@
 #include "../hpp/Plateau.hpp"
 #include <fstream>
-#include "../../utils/json.hpp"
+#include "../../utils/hpp/json.hpp"
 
 using json = nlohmann::json;
 
