@@ -2,13 +2,17 @@
 #define LEVEL_VIEW_HPP
 
 #include "../../../utils/hpp/Observer.hpp"
+#include "../../../utils/hpp/TextConfigurable.hpp"
+#include "../../../utils/hpp/Resizable.hpp"
 #include <SFML/Graphics.hpp>
 
 /**
  * @class LevelView
- * @brief Vue permettant de sélectionner un niveau dans l'écran d'accueil (pattern MVC / Observer)
+ * @brief Vue permettant de sélectionner un niveau dans l'écran d'accueil (pattern MVC / Observer).
+ * Implémente l'interface Observer pour être notifié des changements d'état du modèle.
+ * Implémente l'interface TextConfigurable pour configurer les textes SFML.
  */
-class LevelView final : public Observer {
+class LevelView final : public Observer, public TextConfigurable, public Resizable {
     public:
         /**
          * @brief Constructeur du LevelView
@@ -18,7 +22,7 @@ class LevelView final : public Observer {
          * @throw std::invalid_argument Si le nombre de niveaux par page est inférieur ou égal à 0
          * @throw std::runtime_error Si la police d'écriture ou l'image de fond n'ont pas pu être chargées
          */
-        LevelView(unsigned int width, unsigned int height, int levelsPerPage);
+        LevelView(float width, float height, int levelsPerPage);
 
         /**
          * @brief Dessine les éléments de la vue dans la fenêtre SFML
@@ -30,6 +34,13 @@ class LevelView final : public Observer {
          * @brief Met à jour les éléments de la vue en fonction de l'état du modèle
          */
         void update() override;
+
+        /**
+         * @brief Redimensionne les éléments de la vue en fonction de la taille de la fenêtre
+         * @param width Nouvelle largeur de la fenêtre
+         * @param height Nouvelle hauteur de la fenêtre
+         */
+        void resize(float width, float height) override;
         
         /**
          * @brief Renvoie l'indice du niveau sélectionné par l'utilisateur en fonction de la position de la souris
@@ -85,6 +96,8 @@ class LevelView final : public Observer {
         void setCurrentPage(int page);
 
     private:
+        float width; ///< Largeur de la fenêtre
+        float height; ///< Hauteur de la fenêtre
         sf::Font font; ///< Police d'écriture utilisée pour les textes
         std::vector<sf::Text> levelOptions; ///< Niveaux à afficher dans la vue
         sf::Text previousPageButton; ///< Bouton de page précédente
@@ -101,14 +114,19 @@ class LevelView final : public Observer {
 
         /**
          * @brief Configure un texte SFML
-         * @param text Texte SFML à configurer
+         * @param text Texte à configurer
          * @param font Police d'écriture à utiliser
-         * @param charSize Taille des caractères
+         * @param characterSize Taille des caractères
          * @param color Couleur du texte
          * @param x Position horizontale du texte
          * @param y Position verticale du texte
          */
-        void configureText(sf::Text& text, const sf::Font& font, unsigned int charSize, const sf::Color& color, float x, float y);
+        void configureText(sf::Text& text, const sf::Font& font, unsigned int characterSize, sf::Color color, float x, float y) const override;
+
+        /**
+         * @brief Configure les boutons de la vue et leur affichage
+         */
+        void configureButtons();
 };
 
 #endif // LEVEL_VIEW_HPP

@@ -2,8 +2,8 @@
 
 #include <iostream>
 
-LevelView::LevelView(unsigned int width, unsigned int height, int levelsPerPage)
-    : hasPreviousPage{false}, hasNextPage{false}, levelsPerPage{levelsPerPage}, currentPage{0} {
+LevelView::LevelView(float width, float height, int levelsPerPage)
+    : width{width}, height{height}, hasPreviousPage{false}, hasNextPage{false}, levelsPerPage{levelsPerPage}, currentPage{0} {
         if (levelsPerPage <= 0) {
             throw std::invalid_argument("Le nombre de niveaux par page doit être supérieur à 0");
         }
@@ -22,29 +22,9 @@ LevelView::LevelView(unsigned int width, unsigned int height, int levelsPerPage)
         );
 
         levelOptions.resize(levelsPerPage);
-        float levelFontSize = height * 0.05;
-        for (int i = 0; i < levelsPerPage; ++i) {
-            configureText(levelOptions[i], font, static_cast<unsigned int>(levelFontSize), sf::Color::White, width * 0.5, (height * 0.1) + i * (height * 0.1));
-        }
 
-        float buttonFontSize = height * 0.03;
-        float marginX = width * 0.05;
-        float marginY = height * 0.05;
-
-        configureText(previousPageButton, font, static_cast<unsigned int>(buttonFontSize), sf::Color::White, marginX, height - marginY);
-        configureText(nextPageButton, font, static_cast<unsigned int>(buttonFontSize), sf::Color::White, width - marginX, height - marginY);
-
-        previousPageButton.setString("Precedent");
-        nextPageButton.setString("Suivant");
-        sf::FloatRect nextPageBounds = nextPageButton.getLocalBounds();
-        nextPageButton.setPosition(width - marginX - nextPageBounds.width, height - marginY);
-    
-        float returnMarginX = width * 0.02;
-        float returnMarginY = height * 0.02;
-        configureText(returnButton, font, static_cast<unsigned int>(buttonFontSize), sf::Color::White, returnMarginX, returnMarginY);
-        returnButton.setString("Retour");
+        configureButtons();
     }
-
 
 void LevelView::draw(sf::RenderWindow& window) {
     window.draw(backgroundSprite);
@@ -67,16 +47,35 @@ void LevelView::draw(sf::RenderWindow& window) {
 }
 
 void LevelView::update() {
+    unsigned int characterSize = static_cast<unsigned int>(height * 0.06f);
+    float verticalSpacing = height * 0.08f;
+
+    float totalHeight = levelsPerPage * characterSize + (levelsPerPage - 1) * verticalSpacing;
+    float startY = (height - totalHeight) / 2;
+
     for (int i = 0; i < levelsPerPage; ++i) {
         if (i < static_cast<int>(currentLevels.size())) {
             levelOptions[i].setString(currentLevels[i]);
             levelOptions[i].setFillColor(currentUnlockStatus[i] ? sf::Color::White : sf::Color(150, 150, 150));
-            sf::FloatRect bounds = levelOptions[i].getLocalBounds();
-            levelOptions[i].setOrigin(bounds.width / 2, bounds.height / 2);
+            configureText(levelOptions[i], font, characterSize, levelOptions[i].getFillColor(), width / 2, startY + i * (characterSize + verticalSpacing));
         } else {
             levelOptions[i].setString("");
         }
     }
+
+    configureButtons();
+}
+
+void LevelView::resize(float width, float height) {
+    this->width = width;
+    this->height = height;
+
+    backgroundSprite.setScale(
+        static_cast<float>(width) / backgroundTexture.getSize().x,
+        static_cast<float>(height) / backgroundTexture.getSize().y
+    );
+
+    update();
 }
 
 int LevelView::getSelection(sf::Vector2i mousePos) const {
@@ -117,11 +116,38 @@ void LevelView::setCurrentPage(int page) {
     currentPage = page;
 }
 
-void LevelView::configureText(sf::Text& text, const sf::Font& font, unsigned int charSize, const sf::Color& color, float x, float y) {
+void LevelView::configureText(sf::Text& text, const sf::Font& font, unsigned int characterSize, sf::Color color, float x, float y) const {
     text.setFont(font);
-    text.setCharacterSize(charSize);
+    text.setCharacterSize(characterSize);
     text.setFillColor(color);
     text.setPosition(x, y);
+
     sf::FloatRect bounds = text.getLocalBounds();
     text.setOrigin(bounds.width / 2, bounds.height / 2);
+}
+
+void LevelView::configureButtons() {
+    unsigned int buttonFontSize = static_cast<unsigned int>(height * 0.04f);
+    float marginX = width * 0.05f;
+    float marginY = height * 0.05f;
+
+    // Bouton Précédent
+    configureText(previousPageButton, font, buttonFontSize, sf::Color::White, marginX, height - marginY);
+    previousPageButton.setString("Precedent");
+    sf::FloatRect prevBounds = previousPageButton.getLocalBounds();
+    previousPageButton.setPosition(marginX + prevBounds.width / 2, height - marginY - prevBounds.height / 2);
+
+    // Bouton Suivant
+    configureText(nextPageButton, font, buttonFontSize, sf::Color::White, width - marginX, height - marginY);
+    nextPageButton.setString("Suivant");
+    sf::FloatRect nextBounds = nextPageButton.getLocalBounds();
+    nextPageButton.setPosition(width - marginX - nextBounds.width / 2, height - marginY - nextBounds.height / 2);
+
+    // Bouton Retour
+    float returnMarginX = width * 0.02f;
+    float returnMarginY = height * 0.02f;
+    configureText(returnButton, font, buttonFontSize, sf::Color::White, returnMarginX, returnMarginY);
+    returnButton.setString("Retour");
+    sf::FloatRect returnBounds = returnButton.getLocalBounds();
+    returnButton.setPosition(returnMarginX + returnBounds.width / 2, returnMarginY + returnBounds.height / 2);
 }

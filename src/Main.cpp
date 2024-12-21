@@ -4,7 +4,9 @@
 #include "home/model/hpp/LevelModel.hpp"
 #include "home/view/hpp/LevelView.hpp"
 #include "home/controller/hpp/LevelController.hpp"
-#include "view/hpp/Menu.hpp"
+#include "home/model/hpp/MenuModel.hpp"
+#include "home/view/hpp/MenuView.hpp"
+#include "home/controller/hpp/MenuController.hpp"
 #include "model/hpp/Plateau.hpp"
 #include "view/hpp/Vue.hpp"
 #include "view/hpp/UI.hpp"
@@ -23,7 +25,7 @@ int main() {
     std::vector<bool> progression = levelManager.getProgression();
 
     LevelModel levelModel{levels, progression, NB_LEVELS_PER_PAGE};
-    LevelView levelView{window.getSize().x, window.getSize().y, NB_LEVELS_PER_PAGE};
+    LevelView levelView{static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y), NB_LEVELS_PER_PAGE};
 
     State etat = State::HOME;
     int currentLevel = -1;
@@ -34,7 +36,12 @@ int main() {
         etat = State::IN_GAME;
     }};
 
-    Menu menu(window.getSize().x, window.getSize().y);        
+    MenuModel menuModel;
+    MenuView menuView{static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)};
+    MenuController menuController{menuModel, menuView,
+    [&etat]() { etat = State::LEVEL_SELECTION; },
+    []() { /* TODO : Options */ },
+    [&window]() { window.close(); }};
 
     while (window.isOpen()) {
         sf::Event event;
@@ -42,22 +49,20 @@ int main() {
             if (event.type == sf::Event::Closed) {
                 window.close();
             }
+            else if (event.type == sf::Event::Resized) {
+                sf::FloatRect visibleArea(0, 0, event.size.width, event.size.height);
+                window.setView(sf::View(visibleArea));
+
+                menuView.resize(event.size.width, event.size.height);
+                levelView.resize(event.size.width, event.size.height);
+            }
         }
 
         window.clear();
 
         if (etat == State::HOME) {
-            menu.dessiner(window);
-            if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
-                int selection = menu.getSelection(sf::Mouse::getPosition(window));
-                if (selection == 0) { // "Jouer"
-                    etat = State::LEVEL_SELECTION;
-                } else if (selection == 1) {
-                    // Options (TODO si besoin)
-                } else if (selection == 2) { // "Quitter"
-                    window.close();
-                }
-            }
+            menuController.handleEvent(event, window);
+            menuView.draw(window);
         } else if (etat == State::LEVEL_SELECTION) {
             levelController.handleEvent(event, window);
             levelView.draw(window);

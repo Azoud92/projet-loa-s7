@@ -1,6 +1,6 @@
 CC = g++ -Wall -Wunused -std=c++11
 CCO = $(CC) -c $< -o $@
-OBJECTS = $(BUILD_DIR)/Position.o $(BUILD_DIR)/Observable.o $(BUILD_DIR)/Piece.o $(BUILD_DIR)/PieceConcrete.o $(BUILD_DIR)/PieceOperateur.o $(BUILD_DIR)/OperateurDeplacement.o $(BUILD_DIR)/OperateurRotation.o $(BUILD_DIR)/OperateurSymetrie.o $(BUILD_DIR)/Plateau.o $(BUILD_DIR)/Vue.o $(BUILD_DIR)/Controleur.o $(BUILD_DIR)/UI.o $(BUILD_DIR)/LevelModel.o $(BUILD_DIR)/LevelView.o $(BUILD_DIR)/LevelController.o $(BUILD_DIR)/LevelManager.o $(BUILD_DIR)/Menu.o $(BUILD_DIR)/Main.o # Liste des objets intermédiaires
+OBJECTS = $(BUILD_DIR)/Position.o $(BUILD_DIR)/Observable.o $(BUILD_DIR)/Piece.o $(BUILD_DIR)/PieceConcrete.o $(BUILD_DIR)/PieceOperateur.o $(BUILD_DIR)/OperateurDeplacement.o $(BUILD_DIR)/OperateurRotation.o $(BUILD_DIR)/OperateurSymetrie.o $(BUILD_DIR)/Plateau.o $(BUILD_DIR)/Vue.o $(BUILD_DIR)/Controleur.o $(BUILD_DIR)/UI.o $(BUILD_DIR)/LevelModel.o $(BUILD_DIR)/LevelView.o $(BUILD_DIR)/LevelController.o $(BUILD_DIR)/LevelManager.o $(BUILD_DIR)/MenuModel.o $(BUILD_DIR)/MenuView.o $(BUILD_DIR)/MenuController.o $(BUILD_DIR)/Main.o # Liste des objets intermédiaires
 EXEC = game
 BUILD_DIR = _build
 
@@ -72,7 +72,13 @@ $(BUILD_DIR)/LevelController.o : $(HOME_CONTROLLER_DIR)/$(CPP_DIR)/LevelControll
 $(BUILD_DIR)/LevelManager.o : $(HOME_MODEL_DIR)/$(CPP_DIR)/LevelManager.cpp $(HOME_MODEL_DIR)/$(HPP_DIR)/LevelManager.hpp
 	$(CCO)
 
-$(BUILD_DIR)/Menu.o : $(VIEW_DIR)/$(CPP_DIR)/Menu.cpp $(VIEW_DIR)/$(HPP_DIR)/Menu.hpp
+$(BUILD_DIR)/MenuModel.o : $(HOME_MODEL_DIR)/$(CPP_DIR)/MenuModel.cpp $(HOME_MODEL_DIR)/$(HPP_DIR)/MenuModel.hpp
+	$(CCO)
+
+$(BUILD_DIR)/MenuView.o : $(HOME_VIEW_DIR)/$(CPP_DIR)/MenuView.cpp $(HOME_VIEW_DIR)/$(HPP_DIR)/MenuView.hpp
+	$(CCO)
+
+$(BUILD_DIR)/MenuController.o : $(HOME_CONTROLLER_DIR)/$(CPP_DIR)/MenuController.cpp $(HOME_CONTROLLER_DIR)/$(HPP_DIR)/MenuController.hpp
 	$(CCO)
 
 $(BUILD_DIR)/Main.o : $(SRC_DIR)/Main.cpp
