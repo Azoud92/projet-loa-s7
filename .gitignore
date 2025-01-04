@@ -1,3 +1,5 @@
 .vscode/
 _build/
+src/data/
 game
+!game/
