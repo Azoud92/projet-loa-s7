@@ -15,8 +15,15 @@ class MenuModel final : public Observable {
         /**
          * @brief Constructeur de MenuModel.
          */
-        MenuModel();
+        MenuModel();        
 
+        /**
+         * @brief Renvoie l'index de l'option actuellement sélectionnée.
+         * @return Index de l'option sélectionnée.
+         */
+        int getSelection() const;       
+
+    protected:
         /**
          * @brief Renvoie les options du menu.
          * @return Référence constante vers le vecteur d'options.
@@ -24,17 +31,13 @@ class MenuModel final : public Observable {
         const std::vector<std::string>& getOptions() const;
 
         /**
-         * @brief Renvoie l'index de l'option actuellement sélectionnée.
-         * @return Index de l'option sélectionnée.
-         */
-        int getSelection() const;
-
-        /**
          * @brief Définit l'index de l'option actuellement sélectionnée.
          * @param selection Index de l'option à sélectionner.
          */
         void setSelection(int selection);
-    
+
+        friend class MenuController;
+            
     private:
         std::vector<std::string> options; ///< Options du menu.
         int selection; ///< Index de l'option actuellement sélectionnée.

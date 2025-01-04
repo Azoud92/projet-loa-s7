@@ -68,8 +68,9 @@ class LevelView final : public Observer, public TextConfigurable, public Resizab
          * @param mousePos Position de la souris
          * @return true si l'utilisateur a cliqué sur le bouton de retour, false sinon
          */
-        bool isReturnClicked(sf::Vector2i mousePos) const;
+        bool isReturnClicked(sf::Vector2i mousePos) const;       
 
+    protected:
         /**
          * @brief Définit les niveaux à afficher dans la vue
          * @param levels Vecteur de niveaux à afficher
@@ -94,6 +95,9 @@ class LevelView final : public Observer, public TextConfigurable, public Resizab
          * @param page Numéro de la page à afficher
          */
         void setCurrentPage(int page);
+
+        friend class LevelController;
+
 
     private:
         float width; ///< Largeur de la fenêtre

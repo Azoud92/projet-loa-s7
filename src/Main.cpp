@@ -69,7 +69,7 @@ int main() {
 
                 if (gameUI) gameUI->resize(event.size.width, event.size.height);
                 if (gameView) gameView->resize(event.size.width, event.size.height);
-                // if (gameView) gameView->update();
+                if (gameView) gameView->update();
             }
 
             if (etat == State::HOME) {

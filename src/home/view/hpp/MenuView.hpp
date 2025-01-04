@@ -34,12 +34,6 @@ class MenuView final : public Observer, public TextConfigurable, public Resizabl
         int getSelection(sf::Vector2i mousePos) const;
 
         /**
-         * @brief Définit les options du menu.
-         * @param options Vecteur d'options à définir.
-         */
-        void setOptions(const std::vector<std::string>& options);
-
-        /**
          * @brief Met à jour les éléments du menu principal.
          */
         void update() override;
@@ -50,6 +44,14 @@ class MenuView final : public Observer, public TextConfigurable, public Resizabl
          * @param height Nouvelle hauteur de la fenêtre.
          */
         void resize(float width, float height) override;
+
+    protected:
+        /**
+         * @brief Définit les options du menu.
+         * @param options Vecteur d'options à définir.
+         */
+        void setOptions(const std::vector<std::string>& options);
+        friend class MenuController;
 
     private:
         float width; ///< Largeur de la fenêtre.
