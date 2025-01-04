@@ -2,7 +2,7 @@
 
 #include <stdexcept>
 
-MenuModel::MenuModel() : options{"Jouer", "Options", "Quitter"}, selection{-1} {}
+MenuModel::MenuModel() : options{"Jouer", "Quitter"}, selection{-1} {}
 
 const std::vector<std::string>& MenuModel::getOptions() const {
     return options;

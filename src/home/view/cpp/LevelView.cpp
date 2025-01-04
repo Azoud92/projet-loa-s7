@@ -8,11 +8,11 @@ LevelView::LevelView(float width, float height, int levelsPerPage)
             throw std::invalid_argument("Le nombre de niveaux par page doit être supérieur à 0");
         }
 
-        if (!font.loadFromFile("src/fonts/current.otf")) {
+        if (!font.loadFromFile("src/res/font/current.otf")) {
             throw std::runtime_error("Impossible de charger la police d'écriture");
         }
 
-        if (!backgroundTexture.loadFromFile("src/img/background.jpg")) {
+        if (!backgroundTexture.loadFromFile("src/res/img/background.jpg")) {
             throw std::runtime_error("Impossible de charger l'image de fond");
         }
         backgroundSprite.setTexture(backgroundTexture);

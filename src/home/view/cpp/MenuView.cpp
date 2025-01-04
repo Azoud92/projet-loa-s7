@@ -2,11 +2,11 @@
 
 MenuView::MenuView(float width, float height)
     : width{width}, height{height} {
-    if (!font.loadFromFile("src/fonts/current.otf")) {
+    if (!font.loadFromFile("src/res/font/current.otf")) {
         throw std::runtime_error("Impossible de charger la police d'écriture");
     }
 
-    if (!backgroundTexture.loadFromFile("src/img/background.jpg")) {
+    if (!backgroundTexture.loadFromFile("src/res/img/background.jpg")) {
         throw std::runtime_error("Impossible de charger l'image de fond");
     }
 
@@ -65,8 +65,8 @@ void MenuView::resize(float width, float height) {
     this->height = height;
 
     backgroundSprite.setScale(
-        static_cast<float>(width) / backgroundTexture.getSize().x,
-        static_cast<float>(height) / backgroundTexture.getSize().y
+        width / backgroundTexture.getSize().x,
+        height / backgroundTexture.getSize().y
     );
 
     update();

@@ -1,13 +1,14 @@
 CC = g++ -Wall -Wunused -std=c++11
 CCO = $(CC) -c $< -o $@
-OBJECTS = $(BUILD_DIR)/Position.o $(BUILD_DIR)/Observable.o $(BUILD_DIR)/Piece.o $(BUILD_DIR)/PieceConcrete.o $(BUILD_DIR)/PieceOperateur.o $(BUILD_DIR)/OperateurDeplacement.o $(BUILD_DIR)/OperateurRotation.o $(BUILD_DIR)/OperateurSymetrie.o $(BUILD_DIR)/Plateau.o $(BUILD_DIR)/Vue.o $(BUILD_DIR)/Controleur.o $(BUILD_DIR)/UI.o $(BUILD_DIR)/LevelModel.o $(BUILD_DIR)/LevelView.o $(BUILD_DIR)/LevelController.o $(BUILD_DIR)/LevelManager.o $(BUILD_DIR)/MenuModel.o $(BUILD_DIR)/MenuView.o $(BUILD_DIR)/MenuController.o $(BUILD_DIR)/Main.o # Liste des objets intermédiaires
+OBJECTS = $(BUILD_DIR)/Position.o $(BUILD_DIR)/Observable.o $(BUILD_DIR)/Piece.o $(BUILD_DIR)/PieceConcrete.o $(BUILD_DIR)/PieceOperateur.o $(BUILD_DIR)/OperateurDeplacement.o $(BUILD_DIR)/OperateurRotation.o $(BUILD_DIR)/OperateurSymetrie.o $(BUILD_DIR)/Plateau.o $(BUILD_DIR)/GameUI.o $(BUILD_DIR)/GameView.o $(BUILD_DIR)/GameController.o $(BUILD_DIR)/LevelModel.o $(BUILD_DIR)/LevelView.o $(BUILD_DIR)/LevelController.o $(BUILD_DIR)/LevelManager.o $(BUILD_DIR)/MenuModel.o $(BUILD_DIR)/MenuView.o $(BUILD_DIR)/MenuController.o $(BUILD_DIR)/Main.o # Liste des objets intermédiaires
 EXEC = game
 BUILD_DIR = _build
 
 SRC_DIR = src
-MODEL_DIR = $(SRC_DIR)/model
-VIEW_DIR = $(SRC_DIR)/view
-CONTROLLER_DIR = $(SRC_DIR)/controller
+GAME_DIR = $(SRC_DIR)/game
+MODEL_DIR = $(GAME_DIR)/model
+VIEW_DIR = $(GAME_DIR)/view
+CONTROLLER_DIR = $(GAME_DIR)/controller
 HPP_DIR = hpp
 CPP_DIR = cpp
 UTILS_DIR = $(SRC_DIR)/utils
@@ -51,13 +52,13 @@ $(BUILD_DIR)/OperateurSymetrie.o : $(MODEL_DIR)/$(CPP_DIR)/OperateurSymetrie.cpp
 $(BUILD_DIR)/Plateau.o : $(MODEL_DIR)/$(CPP_DIR)/Plateau.cpp $(MODEL_DIR)/$(HPP_DIR)/Plateau.hpp
 	$(CCO)
 
-$(BUILD_DIR)/Vue.o : $(VIEW_DIR)/$(CPP_DIR)/Vue.cpp $(VIEW_DIR)/$(HPP_DIR)/Vue.hpp
+$(BUILD_DIR)/GameUI.o : $(VIEW_DIR)/$(CPP_DIR)/GameUI.cpp $(VIEW_DIR)/$(HPP_DIR)/GameUI.hpp
 	$(CCO)
 
-$(BUILD_DIR)/Controleur.o : $(CONTROLLER_DIR)/$(CPP_DIR)/Controleur.cpp $(CONTROLLER_DIR)/$(HPP_DIR)/Controleur.hpp
+$(BUILD_DIR)/GameView.o : $(VIEW_DIR)/$(CPP_DIR)/GameView.cpp $(VIEW_DIR)/$(HPP_DIR)/GameView.hpp
 	$(CCO)
 
-$(BUILD_DIR)/UI.o : $(VIEW_DIR)/$(CPP_DIR)/UI.cpp $(VIEW_DIR)/$(HPP_DIR)/UI.hpp
+$(BUILD_DIR)/GameController.o : $(CONTROLLER_DIR)/$(CPP_DIR)/GameController.cpp $(CONTROLLER_DIR)/$(HPP_DIR)/GameController.hpp
 	$(CCO)
 
 $(BUILD_DIR)/LevelModel.o : $(HOME_MODEL_DIR)/$(CPP_DIR)/LevelModel.cpp $(HOME_MODEL_DIR)/$(HPP_DIR)/LevelModel.hpp

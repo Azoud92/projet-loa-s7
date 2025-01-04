@@ -55,5 +55,5 @@
             "zonesArrivees": []
         }
     ],
-    "nbMouvementsMax": 20
+    "nbMovesMax": 20
 }

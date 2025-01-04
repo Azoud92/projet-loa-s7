@@ -17,10 +17,9 @@ class MenuController final {
          * @param model Référence vers le modèle du menu principal.
          * @param view Référence vers la vue du menu principal.
          * @param onPlay Fonction appelée lorsqu'on clique sur le bouton "Jouer".
-         * @param onOptions Fonction appelée lorsqu'on clique sur le bouton "Options".
          * @param onQuit Fonction appelée lorsqu'on clique sur le bouton "Quitter".
          */
-        MenuController(MenuModel& model, MenuView& view, std::function<void()> onPlay, std::function<void()> onOptions, std::function<void()> onQuit);
+        MenuController(MenuModel& model, MenuView& view, std::function<void()> onPlay, std::function<void()> onQuit);
         
         /**
          * @brief Gère les événements SFML.
@@ -32,8 +31,8 @@ class MenuController final {
     private:
         MenuModel& model; ///< Référence vers le modèle
         MenuView& view; ///< Référence vers la vue
-        std::function<void()> onPlay; ///< Fonction appelée lorsqu'on clique sur le bouton "Jouer"
-        std::function<void()> onOptions; ///< Fonction appelée lorsqu'on clique sur le bouton "Options"
+        bool ignoreInitialClick; ///< Indique si on doit ignorer le clic initial        
+        std::function<void()> onPlay; ///< Fonction appelée lorsqu'on clique sur le bouton "Jouer"        
         std::function<void()> onQuit; ///< Fonction appelée lorsqu'on clique sur le bouton "Quitter"
 };
 

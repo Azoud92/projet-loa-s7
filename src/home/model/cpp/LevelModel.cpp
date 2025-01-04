@@ -26,7 +26,7 @@ const std::vector<std::string> LevelModel::getReadableLevelsForPage() const {
     std::smatch match;
 
     std::vector<std::string> readableLevels;
-    for (const auto& level : getLevelsForPage()) {
+    for (const std::string &level : getLevelsForPage()) {
         if (std::regex_search(level, match, regex)) {
             readableLevels.push_back("Niveau " + match[1].str());
         } else {
