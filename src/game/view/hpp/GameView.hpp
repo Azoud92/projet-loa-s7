@@ -160,7 +160,7 @@ class GameView final : public Observer, public Resizable {
          * @param offsetData Données de décalage
          * @param color Couleur de la cellule
          */
-        void generateCell(sf::RectangleShape& cell, const Position& pos, const OffsetData& offsetData, const sf::Color& color) const;
+        void generateCell(sf::RectangleShape& cell, const Position& pos, const OffsetData& offsetData, const sf::Color& color, float opacity = 1.0) const;
         
         /**
          * @brief Génère les cellules valides à dessiner (grille)

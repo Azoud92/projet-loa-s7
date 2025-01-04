@@ -124,11 +124,13 @@ OffsetData GameView::calculateOffsets() const {
     };
 }
 
-void GameView::generateCell(sf::RectangleShape& cell, const Position& pos, const OffsetData& offsetData, const sf::Color& color) const {
+void GameView::generateCell(sf::RectangleShape& cell, const Position& pos, const OffsetData& offsetData, const sf::Color& color, float opacity) const {
     cell.setSize(sf::Vector2f(cellSize, cellSize));
     cell.setPosition(offsetData.offsetX + (pos.getX() - offsetData.minX) * cellSize, 
                      offsetData.offsetY + (pos.getY() - offsetData.minY) * cellSize);
-    cell.setFillColor(color);
+    sf::Color colorWithOpacity = color;
+    colorWithOpacity.a = static_cast<sf::Uint8>(opacity * 255);
+    cell.setFillColor(colorWithOpacity);
     cell.setOutlineColor(sf::Color::Black);
     cell.setOutlineThickness(1);
 }
@@ -152,7 +154,7 @@ void GameView::generateArrivalZones(const OffsetData& offsetData) {
         for (const Position& pos : zone.second) {
             if (processedPositions.find(pos) != processedPositions.end()) continue;
             sf::RectangleShape cell;
-            generateCell(cell, pos, offsetData, zoneColor);
+            generateCell(cell, pos, offsetData, zoneColor, 0.5);
             cells.push_back(cell);
             processedPositions.insert(pos);
         }

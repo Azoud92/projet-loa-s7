@@ -88,6 +88,10 @@ void GameController::updateGameView() {
 }
 
 void GameController::handlePieceClick(const sf::Vector2f& position) {
+    if (plateau.isMaxMovesReached()) {
+        return;
+    }
+
     // On récupère les données d'offset depuis la vue
     OffsetData offsetData = gameView.calculateOffsets();
     float cellSize = gameView.getCellSize();

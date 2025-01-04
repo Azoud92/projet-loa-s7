@@ -132,21 +132,6 @@ int main() {
                     levelController.updateViewData();
                 }
                 currentLevel = -1;
-            } 
-            // Ou si le nombre maximum de mouvements est atteint
-            else if (plateau && plateau->isMaxMovesReached()) {
-                delete gameController;
-                delete plateau;
-                delete gameUI;
-                delete gameView;
-
-                gameController = nullptr;
-                plateau = nullptr;
-                gameUI = nullptr;
-                gameView = nullptr;
-
-                etat = State::LEVEL_SELECTION;
-                currentLevel = -1;
             }
         }
 

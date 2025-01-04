@@ -6,6 +6,10 @@
 PieceOperateur::PieceOperateur(Piece &source, const Position &position)
     : source{source}, position{position} {}
 
+PieceOperateur::~PieceOperateur() {
+    delete &source;
+}
+
 void PieceOperateur::trigger(const Position &relativePos, Piece &origin, bool reverse) {
     if (relativePos == position) {
         origin.accept(*this, reverse);

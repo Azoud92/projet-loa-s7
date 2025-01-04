@@ -23,7 +23,9 @@ class PieceOperateur : public Piece {
          * @param position La position d'origine sur laquelle l'opérateur est appliqué
          */
         PieceOperateur(Piece &source, const Position &position);
-        
+
+        virtual ~PieceOperateur() override;
+
         /**
          * @brief Déclenche une action sur la pièce en fonction de la position spécifiée.
          * 
