@@ -61,6 +61,8 @@ int main() {
                 window.close();
             }
             else if (event.type == sf::Event::Resized) {
+                width = static_cast<float>(event.size.width);
+                height = static_cast<float>(event.size.height);
                 sf::FloatRect visibleArea(0, 0, event.size.width, event.size.height);
                 window.setView(sf::View(visibleArea));
 

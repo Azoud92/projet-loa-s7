@@ -134,7 +134,7 @@ class OperateurDeplacement : public PieceOperateur {
          * @brief Opérateur de soustraction
          * @param n Le nombre d'itérations
          */
-        OperateurDeplacement& operator-=(int n);        
+        OperateurDeplacement& operator-=(int n);
 
         /**
          * @brief Transforme une chaîne de caractères en orientation de déplacement
