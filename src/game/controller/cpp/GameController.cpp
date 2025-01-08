@@ -13,6 +13,7 @@ void GameController::handleEvent(const sf::Event& event, sf::RenderWindow& windo
     }
     if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::R) {
         plateau.undo();
+        gameUI.maxMovesNotReached();
         updateGameView();
         updateGameUI();
     }
@@ -91,6 +92,7 @@ void GameController::handlePieceClick(const sf::Vector2f& position) {
     if (plateau.isMaxMovesReached()) {
         return;
     }
+    gameUI.maxMovesNotReached();
 
     // On récupère les données d'offset depuis la vue
     OffsetData offsetData = gameView.calculateOffsets();
@@ -116,6 +118,9 @@ void GameController::handlePieceClick(const sf::Vector2f& position) {
 
                 // Met à jour la vue et l'UI
                 updateGameView();
+                if (plateau.isMaxMovesReached()) {
+                    gameUI.maxMovesReached();
+                }
                 updateGameUI();
                 return;
             }

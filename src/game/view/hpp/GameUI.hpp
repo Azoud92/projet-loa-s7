@@ -41,6 +41,16 @@ class GameUI final : public Observer, public Resizable, public TextConfigurable 
          */
         void resize(float width, float height) override;
 
+        /**
+         * @brief Met à jour la vue pour indiquer que le nombre maximum de mouvements a été atteint
+         */
+        void maxMovesReached();
+
+        /**
+         * @brief Met à jour la vue pour indiquer que le nombre maximum de mouvements n'est pas atteint
+         */
+        void maxMovesNotReached();
+
     protected:
         /**
          * @brief Modifie le texte du niveau
@@ -61,9 +71,12 @@ class GameUI final : public Observer, public Resizable, public TextConfigurable 
         float height; ///< Hauteur de la fenêtre
         sf::Font font; ///< Police de caractères
         sf::Text levelText; ///< Texte du niveau
-        sf::Text movesText; ///< Texte du nombre de mouvements        
+        sf::Text movesText; ///< Texte du nombre de mouvements   
+        sf::Text messageText; ///< Texte pour afficher un message
         std::string currentLevelText; ///< Texte actuel du niveau
         std::string currentMovesText; ///< Texte actuel du nombre de mouvements
+        std::string currentMessageText; ///< Texte actuel du message
+        bool isMaxMovesReached = false; ///< Indique si le nombre maximum de mouvements a été atteint
 
         /**
          * @brief Configure un objet sf::Text
